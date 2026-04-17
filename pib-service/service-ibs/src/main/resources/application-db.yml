@@ -1,0 +1,103 @@
+# =============================================================================
+# 数据库配置
+# 包含动态数据源配置、Druid连接池配置、MyBatis-Plus配置
+# 敏感信息通过环境变量注入，支持多环境部署
+# =============================================================================
+spring:
+  datasource:
+    dynamic:
+      # 启用动态数据源功能
+      enabled: true
+      # 设置默认主数据源名称
+      primary: master
+      # 严格匹配模式：false表示未匹配到指定数据源时使用默认数据源
+      strict: false
+      # 优雅关闭：应用 shutdown 时等待活跃连接完成（最多10秒）
+      grace-destroy: true
+      datasource:
+        # 主库数据源配置
+        master:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://${DB_MASTER_HOST:192.168.31.6}:${DB_MASTER_PORT:3306}/${DB_MASTER_DB:sms-ibs}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+          username: ${DB_MASTER_USERNAME:root}
+          password: ${DB_MASTER_PASSWORD:P@ssw0rdaaa111}
+        # 从库数据源配置（阿里云RDS）
+        slave:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://${DB_SLAVE_HOST:192.168.31.6}:${DB_SLAVE_PORT:3306}/${DB_SLAVE_DB:sms-ibs}?useUnicode=true&characterEncoding=utf8&useSSL=true&serverTimezone=Asia/Shanghai
+          username: ${DB_SLAVE_USERNAME:root}
+          password: ${DB_SLAVE_PASSWORD:P@ssw0rdaaa111}
+        # 系统库数据源配置
+        sys:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://${DB_SYS_HOST:192.168.31.6}:${DB_SYS_PORT:3306}/${DB_SYS_DB:sms-sys}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+          username: ${DB_SYS_USERNAME:root}
+          password: ${DB_SYS_PASSWORD:P@ssw0rdaaa111}
+      # Druid 连接池配置
+      druid:
+        # 连接失败后重试间隔时间（毫秒）
+        time-between-connect-error-millis: 5000
+        # 初始化时建立的物理连接数
+        initial-size: 0
+        # 最大活跃连接数
+        max-active: 100
+        # 最小空闲连接数
+        min-idle: 010
+        # 获取连接时的最大等待时间（毫秒）
+        max-wait: 6000
+        # 是否缓存 PreparedStatement
+        pool-prepared-statements: true
+        # 每个连接上最大的 PSCache 大小
+        max-pool-prepared-statement-per-connection-size: 20
+        # 检测空闲连接的间隔时间（毫秒）
+        time-between-eviction-runs-millis: 60000
+        # 连接在池中最小生存时间（毫秒）
+        min-evictable-idle-time-millis: 300000
+        # 验证连接有效性的 SQL
+        validation-query: SELECT 1
+        # 申请连接时检测空闲时间，超过则销毁
+        test-while-idle: true
+        # 申请连接时不执行 validationQuery
+        test-on-borrow: false
+        # 归还连接时不执行 validationQuery
+        test-on-return: false
+        # Druid 监控页面配置
+        stat-view-servlet:
+          # 是否启用监控页面（生产环境建议关闭）
+          enabled: ${DRUID_MONITOR_ENABLED:false}
+          # 监控页面访问路径
+          url-pattern: /druid/*
+          # 监控页面登录用户名
+          login-username: ${DRUID_USERNAME:admin}
+          # 监控页面登录密码
+          login-password: ${DRUID_PASSWORD:Druid@2026!}
+          # 允许访问的 IP 地址白名单
+          allow: ${DRUID_ALLOW_IP:127.0.0.1,192.168.31.%}
+          # 禁止访问的 IP 地址黑名单
+          deny: ${DRUID_DENY_IP:}
+          # 禁用"重置所有"功能
+          reset-enable: false
+          # Web 统计过滤器配置
+          web-stat-filter:
+            enabled: true
+            url-pattern: /*
+            exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
+
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    ##log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+  global-config:
+    db-config:
+      # 主键生成策略：雪花算法
+      id-type: ASSIGN_ID
+      # 逻辑删除字段名
+      logic-delete-field: deleted
+      # 逻辑删除值（已删除）
+      logic-delete-value: 1
+      # 逻辑未删除值（正常）
+      logic-not-delete-value: 0

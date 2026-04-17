@@ -1,0 +1,59 @@
+package com.pib.common.datasource.util;
+
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+/**
+ * 转换工具类
+ * @author sunpeishuo
+ * @date 2025.06.19
+ * @version 1.0.0.1
+ */
+@Slf4j
+public class SmsConvertUtils {
+
+    /**
+     * 将指定对象转换为目标对象
+     * @param source
+     * @param target
+     * @return
+     * @param <T>
+     */
+    public static <T> T sourceToTarget(Object source, Class<T> target){
+
+        if(source == null){
+            return null;
+        }
+        T targetObject = null;
+        try {
+            targetObject = target.newInstance();
+            BeanUtils.copyProperties(source, targetObject);
+        } catch (Exception e) {
+            log.error("convert error ", e);
+        }
+        return targetObject;
+    }
+
+
+    public static <T> List<T> sourceToTarget(Collection<?> sourceList, Class<T> target){
+        if(sourceList == null){
+            return null;
+        }
+        List targetList = new ArrayList<>(sourceList.size());
+        try {
+            for(Object source : sourceList){
+                T targetObject = target.newInstance();
+                BeanUtils.copyProperties(source, targetObject);
+                targetList.add(targetObject);
+            }
+        }catch (Exception e){
+            log.error("convert error ", e);
+        }
+        return targetList;
+    }
+}
