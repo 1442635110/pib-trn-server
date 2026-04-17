@@ -60,4 +60,38 @@ public class SmsBaseResp<T> implements Serializable {
         this.setData((T) new SmsBaseErrResp(smsErrCode.getCode(), errMsg));
         return this;
     }
+
+	public String getRtnCode() {
+		return rtnCode;
+	}
+
+	public void setRtnCode(String rtnCode) {
+		this.rtnCode = rtnCode;
+	}
+
+	public String getRtnMsg() {
+		return rtnMsg;
+	}
+
+	public void setRtnMsg(String rtnMsg) {
+		this.rtnMsg = rtnMsg;
+	}
+
+	public Date getResponceTime() {
+		return responceTime;
+	}
+
+	public void setResponceTime(Date responceTime) {
+		this.responceTime = responceTime;
+	}
+
+	public T getData() {
+		return data;
+	}
+
+	public void setData(T data) {
+		this.data = data;
+	}
+    
+    
 }

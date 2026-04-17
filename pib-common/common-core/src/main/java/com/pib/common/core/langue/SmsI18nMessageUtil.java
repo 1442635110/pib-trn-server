@@ -2,6 +2,9 @@ package com.pib.common.core.langue;
 
 import com.pib.common.core.spring.SmsSpringContextAware;
 import lombok.extern.slf4j.Slf4j;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.MessageSource;
 import org.springframework.context.NoSuchMessageException;
@@ -12,6 +15,8 @@ import java.util.Locale;
 @Slf4j
 public class SmsI18nMessageUtil {
 
+	private static Logger log = LoggerFactory.getLogger(SmsI18nMessageUtil.class);
+	
     private static volatile MessageSource messageSource;
 
     private static volatile boolean initAttempted = false; // 防止重复初始化

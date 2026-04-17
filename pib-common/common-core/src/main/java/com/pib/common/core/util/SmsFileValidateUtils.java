@@ -1,6 +1,5 @@
 package com.pib.common.core.util;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -13,7 +12,6 @@ import java.io.InputStream;
  * @version 1.0
  * @date 2025.06.09
  */
-@Slf4j
 public class SmsFileValidateUtils {
 
 
@@ -59,7 +57,6 @@ public class SmsFileValidateUtils {
                     }
                 }
             }catch (IOException e){
-                log.info("文件读取异常");
                 return false;
             }
         }

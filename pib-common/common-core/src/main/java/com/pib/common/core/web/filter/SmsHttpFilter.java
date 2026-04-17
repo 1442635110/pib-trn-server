@@ -11,6 +11,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletRequestWrapper;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.util.ContentCachingResponseWrapper;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -22,6 +25,8 @@ import java.nio.charset.StandardCharsets;
 @Slf4j
 public class SmsHttpFilter extends SmsBaseFilter{
 
+	private static Logger log = LoggerFactory.getLogger(SmsHttpFilter.class);
+	
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
@@ -114,7 +119,7 @@ public class SmsHttpFilter extends SmsBaseFilter{
             }
         }
         responseMsg.append("=============================================================================");
-        log.info(responseMsg.toString());
+       // log.info(responseMsg.toString());
     }
 
     /**

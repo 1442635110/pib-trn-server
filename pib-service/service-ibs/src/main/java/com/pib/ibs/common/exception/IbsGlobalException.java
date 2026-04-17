@@ -6,6 +6,9 @@ import com.pib.ibs.common.err.IbsErrorCode;
 import com.pib.ibs.common.resp.IbsResultResp;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
@@ -18,6 +21,9 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 @Slf4j
 @RestControllerAdvice
 public class IbsGlobalException extends SmsGlobalExceptionHander {
+	
+	private static Logger log = LoggerFactory.getLogger(IbsGlobalException.class);
+	
     @Override
     @ExceptionHandler
     public Object handler(Throwable ip_throwable, HttpServletRequest request) {

@@ -54,7 +54,7 @@ public class SmsIpUtils {
                 ip = request.getRemoteAddr();
             }
         } catch (Exception e) {
-            log.error("IPUtils ERROR ", e);
+           // log.error("IPUtils ERROR ", e);
         }
         return ip;
     }
@@ -112,12 +112,12 @@ public class SmsIpUtils {
                         }
                     }
                 }catch (Exception exception){
-                    log.info(exception.getMessage(), exception);
+                   // log.info(exception.getMessage(), exception);
                 }
 
             }
         }catch (Exception exception){
-            log.warn(exception.getMessage(), exception);
+           // log.warn(exception.getMessage(), exception);
         }
         return localhost;
     }
@@ -133,7 +133,7 @@ public class SmsIpUtils {
             try {
                 return InetAddress.getByName(v6ip.substring(0, i) + "%" + inet6Address.getScopeId());
             }catch (Exception exception){
-                log.info("unknown ibv6 address", exception);
+                //log.info("unknown ibv6 address", exception);
             }
         }
         return inet6Address;
@@ -164,7 +164,7 @@ public class SmsIpUtils {
         try{
             return localhost.isReachable(100);
         }catch (Exception exception){
-            log.info(exception.getMessage());
+            //log.info(exception.getMessage());
         }
         return false;
     }

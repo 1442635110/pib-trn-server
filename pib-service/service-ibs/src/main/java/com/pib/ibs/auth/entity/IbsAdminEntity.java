@@ -9,7 +9,6 @@ import java.io.Serial;
 import java.util.Date;
 
 @TableName("tb_ibs_admin_info")
-@Data
 public class IbsAdminEntity extends SmsBaseEntity {
 
     @Serial
@@ -40,4 +39,68 @@ public class IbsAdminEntity extends SmsBaseEntity {
     /* 创建时间 */
     private Date createdTime;
 
+	public Long getAdminId() {
+		return adminId;
+	}
+
+	public void setAdminId(Long adminId) {
+		this.adminId = adminId;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public String getRealName() {
+		return realName;
+	}
+
+	public void setRealName(String realName) {
+		this.realName = realName;
+	}
+
+	public Integer getStatus() {
+		return status;
+	}
+
+	public void setStatus(Integer status) {
+		this.status = status;
+	}
+
+	public Integer getLoginErrorCount() {
+		return loginErrorCount;
+	}
+
+	public void setLoginErrorCount(Integer loginErrorCount) {
+		this.loginErrorCount = loginErrorCount;
+	}
+
+	public Date getLockTime() {
+		return lockTime;
+	}
+
+	public void setLockTime(Date lockTime) {
+		this.lockTime = lockTime;
+	}
+
+	public Date getCreatedTime() {
+		return createdTime;
+	}
+
+	public void setCreatedTime(Date createdTime) {
+		this.createdTime = createdTime;
+	}
+    
 }

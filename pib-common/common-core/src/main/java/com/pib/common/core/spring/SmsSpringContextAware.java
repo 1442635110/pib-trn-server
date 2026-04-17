@@ -1,8 +1,12 @@
 package com.pib.common.core.spring;
 
 import com.pib.common.core.exception.SmsSystemException;
+
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
@@ -17,8 +21,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * @date 2025/8/8
  */
 @Component
-@Slf4j
 public class SmsSpringContextAware implements ApplicationContextAware {
+	
+	private static Logger log = LoggerFactory.getLogger(SmsSpringContextAware.class);
 
     @Getter
     private static ApplicationContext applicationContext;
@@ -80,5 +85,9 @@ public class SmsSpringContextAware implements ApplicationContextAware {
             throw new IllegalArgumentException("Bean name must not be null or empty");
         }
     }
+
+	public static ApplicationContext getApplicationContext() {
+		return applicationContext;
+	}
 
 }

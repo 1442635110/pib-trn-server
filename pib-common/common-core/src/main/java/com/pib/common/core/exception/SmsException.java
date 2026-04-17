@@ -96,7 +96,64 @@ public class SmsException extends RuntimeException implements Serializable {
         }
     }
 
-    /**
+    
+    public StringBuilder getTxPath() {
+		return txPath;
+	}
+
+	public void setTxPath(StringBuilder txPath) {
+		this.txPath = txPath;
+	}
+
+	public String getLastTxPath() {
+		return lastTxPath;
+	}
+
+	public void setLastTxPath(String lastTxPath) {
+		this.lastTxPath = lastTxPath;
+	}
+
+	public String getLastClassName() {
+		return lastClassName;
+	}
+
+	public void setLastClassName(String lastClassName) {
+		this.lastClassName = lastClassName;
+	}
+
+	public String getException() {
+		return exception;
+	}
+
+	public void setException(String exception) {
+		this.exception = exception;
+	}
+
+	public String getErrCode() {
+		return errCode;
+	}
+
+	public void setErrCode(String errCode) {
+		this.errCode = errCode;
+	}
+
+	public Throwable getThrowable() {
+		return throwable;
+	}
+
+	public void setThrowable(Throwable throwable) {
+		this.throwable = throwable;
+	}
+
+	public ISmsErrCode getSmsErrCode() {
+		return smsErrCode;
+	}
+
+	public void setSmsErrCode(ISmsErrCode smsErrCode) {
+		this.smsErrCode = smsErrCode;
+	}
+
+	/**
      * 处理堆栈信息
      */
     protected void generateTraces() {
@@ -125,4 +182,6 @@ public class SmsException extends RuntimeException implements Serializable {
         errMsg = sb.toString();
         return SmsStringUtils.isEmpty(errMsg) ? smsErrCode.getMsg() : errMsg;
     }
+    
+    
 }

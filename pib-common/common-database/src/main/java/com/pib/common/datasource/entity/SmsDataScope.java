@@ -1,9 +1,7 @@
 package com.pib.common.datasource.entity;
 
 import lombok.AllArgsConstructor;
-import lombok.Data;
 
-@Data
 @AllArgsConstructor
 public class SmsDataScope {
 
@@ -13,4 +11,14 @@ public class SmsDataScope {
     public String toString() {
         return this.sqlFilter;
     }
+
+	public String getSqlFilter() {
+		return sqlFilter;
+	}
+
+	public void setSqlFilter(String sqlFilter) {
+		this.sqlFilter = sqlFilter;
+	}
+    
+    
 }

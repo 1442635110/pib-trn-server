@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication(scanBasePackages = {"com.pib.**", "com.pib.ibs.**"})
 @EnableKnife4j
-@MapperScan("com.sms.**.mapper")
+@MapperScan("com.pib.**.mapper")
 public class SmsIbsApplication {
 
     public static void main(String[] args) {

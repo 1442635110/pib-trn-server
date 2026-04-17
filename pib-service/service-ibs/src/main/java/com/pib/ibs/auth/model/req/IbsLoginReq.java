@@ -1,11 +1,8 @@
 package com.pib.ibs.auth.model.req;
 
 import com.pib.common.core.base.model.SmsBaseReq;
-import lombok.Data;
-
 import java.io.Serial;
 
-@Data
 public class IbsLoginReq extends SmsBaseReq {
 
     @Serial
@@ -25,4 +22,30 @@ public class IbsLoginReq extends SmsBaseReq {
      * 超级管理员 0-非超级管理员 1-超级管理员
      */
     private String superAdmin;
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public String getSuperAdmin() {
+		return superAdmin;
+	}
+
+	public void setSuperAdmin(String superAdmin) {
+		this.superAdmin = superAdmin;
+	}
+    
+    
 }

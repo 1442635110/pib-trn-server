@@ -6,7 +6,6 @@ import lombok.Data;
 import java.text.MessageFormat;
 import java.util.Date;
 
-@Data
 public class IbsResultResp<T> {
 
     private int code;
@@ -57,4 +56,46 @@ public class IbsResultResp<T> {
         r.errCode = errCode;
         return r;
     }
+
+	public int getCode() {
+		return code;
+	}
+
+	public void setCode(int code) {
+		this.code = code;
+	}
+
+	public String getErrCode() {
+		return errCode;
+	}
+
+	public void setErrCode(String errCode) {
+		this.errCode = errCode;
+	}
+
+	public String getMsg() {
+		return msg;
+	}
+
+	public void setMsg(String msg) {
+		this.msg = msg;
+	}
+
+	public Date getResponseTime() {
+		return responseTime;
+	}
+
+	public void setResponseTime(Date responseTime) {
+		this.responseTime = responseTime;
+	}
+
+	public T getData() {
+		return data;
+	}
+
+	public void setData(T data) {
+		this.data = data;
+	}
+    
+    
 }

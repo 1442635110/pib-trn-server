@@ -1,6 +1,5 @@
 package com.pib.common.core.base.model;
 
-import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;

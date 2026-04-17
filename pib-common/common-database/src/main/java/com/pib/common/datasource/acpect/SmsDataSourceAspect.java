@@ -2,22 +2,24 @@ package com.pib.common.datasource.acpect;
 
 import com.pib.common.datasource.annotation.DynamicDS;
 import com.pib.common.datasource.holder.SmsDataSourceContextHolder;
-import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import java.lang.reflect.Method;
 
-@Slf4j
 @Aspect
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class SmsDataSourceAspect {
 
+	private static Logger log = LoggerFactory.getLogger(SmsDataSourceAspect.class);
+	
     /**
      * 动态数据源切换切面
      * 拦截标注了 @DynamicDS 注解的方法，根据注解值切换数据源

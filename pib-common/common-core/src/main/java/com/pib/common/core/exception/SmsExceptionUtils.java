@@ -1,16 +1,16 @@
 package com.pib.common.core.exception;
 
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.ClassUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
-
 import java.lang.reflect.InvocationTargetException;
 
-@Slf4j
 public class SmsExceptionUtils {
 
+	private static Logger log = LoggerFactory.getLogger(SmsExceptionUtils.class);
 
     public static Exception getException(Throwable exception) {
         return getException(exception, null);

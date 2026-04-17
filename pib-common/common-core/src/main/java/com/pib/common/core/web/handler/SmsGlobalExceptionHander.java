@@ -7,6 +7,9 @@ import com.pib.common.core.exception.SmsException;
 import com.pib.common.core.exception.SmsExceptionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -20,6 +23,8 @@ import java.util.Locale;
 @RestControllerAdvice
 public class SmsGlobalExceptionHander {
 
+	private static Logger log = LoggerFactory.getLogger(SmsGlobalExceptionHander.class);
+	
     @ExceptionHandler
     public Object handler(Throwable ip_throwable, HttpServletRequest request){
         Exception exception = SmsExceptionUtils.getException(ip_throwable);
@@ -58,7 +63,7 @@ public class SmsGlobalExceptionHander {
         try {
             saveLog(smsException, request);
         } catch (Exception e) {
-            log.error("保存异常日志失败", e);
+            //log.error("保存异常日志失败", e);
         }
         return smsBaseResp;
     }

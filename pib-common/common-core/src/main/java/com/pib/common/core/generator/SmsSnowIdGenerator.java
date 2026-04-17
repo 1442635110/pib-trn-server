@@ -3,6 +3,8 @@ package com.pib.common.core.generator;
 import com.pib.common.core.util.SmsIpUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.InetAddress;
 import java.util.concurrent.atomic.AtomicLong;
@@ -14,6 +16,9 @@ import java.util.concurrent.atomic.AtomicStampedReference;
  */
 @Slf4j
 public class SmsSnowIdGenerator implements SmsIdGenerator{
+	
+	private static Logger log = LoggerFactory.getLogger(SmsSnowIdGenerator.class);
+	
     /**
      * 起始的时间戳
      */
