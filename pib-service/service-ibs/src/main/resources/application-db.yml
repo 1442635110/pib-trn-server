@@ -18,7 +18,7 @@ spring:
         # 主库数据源配置
         master:
           driver-class-name: com.mysql.cj.jdbc.Driver
-          url: jdbc:mysql://${DB_MASTER_HOST:192.168.31.6}:${DB_MASTER_PORT:3306}/${DB_MASTER_DB:sms-ibs}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+          url: jdbc:mysql://${DB_MASTER_HOST:rm-wz9zc88819x6d27s1ao.mysql.rds.aliyuncs.com}:${DB_MASTER_PORT:3306}/${DB_MASTER_DB:sms-ibs}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
           username: ${DB_MASTER_USERNAME:root}
           password: ${DB_MASTER_PASSWORD:P@ssw0rdaaa111}
         # 从库数据源配置（阿里云RDS）
