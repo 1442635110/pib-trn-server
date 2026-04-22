@@ -1,0 +1,10 @@
+server:
+  port: 9082
+  servlet:
+    context-path: /ibs
+
+logging:
+  level:
+    root: INFO
+    com.sms.ibs: DEBUG
+    com.baomidou.mybatisplus: DEBUG
