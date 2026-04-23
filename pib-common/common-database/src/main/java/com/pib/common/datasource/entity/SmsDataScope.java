@@ -1,8 +1,6 @@
 package com.pib.common.datasource.entity;
 
-import lombok.AllArgsConstructor;
 
-@AllArgsConstructor
 public class SmsDataScope {
 
     private String sqlFilter;

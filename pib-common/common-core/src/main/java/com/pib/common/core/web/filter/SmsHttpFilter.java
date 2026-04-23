@@ -10,7 +10,6 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletRequestWrapper;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.extern.slf4j.Slf4j;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,7 +21,6 @@ import java.nio.charset.StandardCharsets;
  * HTTP 请求响应日志过滤器
  * 用于记录前端请求和后端响应的详细信息
  */
-@Slf4j
 public class SmsHttpFilter extends SmsBaseFilter{
 
 	private static Logger log = LoggerFactory.getLogger(SmsHttpFilter.class);

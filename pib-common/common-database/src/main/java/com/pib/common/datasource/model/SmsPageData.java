@@ -1,7 +1,6 @@
 package com.pib.common.datasource.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -10,7 +9,6 @@ import java.util.List;
 /**
  * 分页工具类
  */
-@Data
 @Schema(title = "分页数据")
 public class SmsPageData<T> implements Serializable {
 

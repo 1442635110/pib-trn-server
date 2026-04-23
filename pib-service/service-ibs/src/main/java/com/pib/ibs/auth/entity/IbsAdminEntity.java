@@ -3,7 +3,6 @@ package com.pib.ibs.auth.entity;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.pib.common.datasource.entity.SmsBaseEntity;
-import lombok.Data;
 
 import java.io.Serial;
 import java.util.Date;

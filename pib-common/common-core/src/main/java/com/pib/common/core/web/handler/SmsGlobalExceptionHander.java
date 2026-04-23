@@ -6,7 +6,6 @@ import com.pib.common.core.error.SmsBaseErrCode;
 import com.pib.common.core.exception.SmsException;
 import com.pib.common.core.exception.SmsExceptionUtils;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,7 +18,6 @@ import java.util.Locale;
 /**
  * 全局异常处理
  */
-@Slf4j
 @RestControllerAdvice
 public class SmsGlobalExceptionHander {
 

@@ -4,16 +4,10 @@ import com.pib.common.core.error.ISmsErrCode;
 import com.pib.common.core.error.SmsBaseErrCode;
 import com.pib.common.core.langue.SmsI18nMessageUtil;
 import com.pib.common.core.util.SmsStringUtils;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.extern.slf4j.Slf4j;
 
 import java.io.Serial;
 import java.io.Serializable;
 
-@Data
-@Slf4j
-@EqualsAndHashCode(callSuper = true)
 public class SmsException extends RuntimeException implements Serializable {
 
     @Serial

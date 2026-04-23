@@ -2,9 +2,6 @@ package com.pib.common.core.spring;
 
 import com.pib.common.core.exception.SmsSystemException;
 
-import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
@@ -25,7 +22,6 @@ public class SmsSpringContextAware implements ApplicationContextAware {
 	
 	private static Logger log = LoggerFactory.getLogger(SmsSpringContextAware.class);
 
-    @Getter
     private static ApplicationContext applicationContext;
 
     // 缓存已获取的 Bean 实例

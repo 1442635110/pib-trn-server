@@ -2,12 +2,10 @@ package com.pib.common.datasource.entity;
 
 
 import com.baomidou.mybatisplus.annotation.TableName;
-import lombok.Data;
 
 /**
  * 异常日志
  */
-@Data
 @TableName("tb_sys_log_error")
 public class SmsSysLogError extends SmsSysBaseEntity {
 

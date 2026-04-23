@@ -1,8 +1,6 @@
 package com.pib.common.core.base.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -14,8 +12,6 @@ import java.util.List;
  * @date 2025.06.09
  * @version 1.0.0
  */
-@Data
-@NoArgsConstructor
 @Schema(description = "db更新结果")
 public class SmsDbExecuteResult<T> implements Serializable {
 
@@ -39,4 +35,8 @@ public class SmsDbExecuteResult<T> implements Serializable {
     public SmsDbExecuteResult(boolean executeResult) {
         this.executeResult = executeResult;
     }
+
+	public SmsDbExecuteResult() {
+	}
+    
 }

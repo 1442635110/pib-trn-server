@@ -18,10 +18,10 @@
     <modules>
         <module>service-ibs</module>
     </modules>
-    <dependencies>
+<!--    <dependencies>
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
         </dependency>
-    </dependencies>
+    </dependencies>-->
 </project>
