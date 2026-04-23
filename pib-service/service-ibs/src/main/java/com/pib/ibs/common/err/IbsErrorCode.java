@@ -12,6 +12,7 @@ public enum IbsErrorCode {
     LOGIN_DISABLED(403, "账户已被禁用"),
     LOGIN_LOCKED(403, "账户已锁定，请{0}小时后重试"),
     PWD_ERROR(401, "密码错误"),
+    TOKEN_EXPIRED(401, "未登录或已过期，请重新登录"),
 
     // 密码
     PWD_OLD_ERROR(400, "原密码错误"),
