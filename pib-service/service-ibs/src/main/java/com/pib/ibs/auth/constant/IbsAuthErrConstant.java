@@ -21,4 +21,7 @@ public class IbsAuthErrConstant {
     public static final String SYS_ERROR = "SYS_001";
 
     public static final String NOT_FOUND = "SYS_002";
+    
+    /* 用户为登录 */
+    public static final String NO_LOGIN = "AUTH_001";
 }
