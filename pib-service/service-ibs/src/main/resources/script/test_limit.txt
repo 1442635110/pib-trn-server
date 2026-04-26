@@ -1,0 +1,29 @@
+
+/limit/update
+curl --request PUT \
+  --url http://localhost:9082/ibs/limit/update \
+  --header 'content-type: application/json' \
+  --data '{"username":"admin","password":"password","cardNumber":"6200000000000000001","singleLimit":2500,"dailyLimit":3200}'
+
+/limit/list
+curl --request POST \
+  --url http://localhost:9082/ibs/limit/list \
+  --header 'content-type: application/json' \
+  --data '{"userId":null,"cardNumber":null,"minSingleLimit":null,"maxSingleLimit":null,"minDailyLimit":null,"maxDailyLimit":null,"pageSize":20,"pageNum":1}'
+
+/limit/info
+curl --request GET \
+  --url http://localhost:9082/ibs/limit/info/2048386305179025413 \
+  --header 'content-type: application/json' \
+  --data '{"username":"admin","password":"password","cardNumber":"6200000000000000001","singleLimit":2500,"dailyLimit":3200}'
+
+/limit/delete
+curl --request DELETE \
+  --url 'http://localhost:9082/ibs/limit/delete?configId=2048386305179025410' \
+  --header 'Content-Type: '
+
+/limit/batch/mock
+curl --request GET \
+  --url 'http://localhost:9082/ibs/limit/batch/mock?count=50' \
+  --header 'content-type: application/json' \
+  --data '{"username":"admin","password":"password","cardNumber":"6200000000000000001","singleLimit":2500,"dailyLimit":3200}'
