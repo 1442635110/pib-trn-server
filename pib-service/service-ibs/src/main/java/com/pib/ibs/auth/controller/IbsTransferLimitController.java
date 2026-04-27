@@ -4,6 +4,7 @@ import com.alibaba.excel.util.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.pib.ibs.auth.constant.IbsAuthErrConstant;
 import com.pib.ibs.auth.constant.IbsConstant;
+import com.pib.ibs.auth.entity.IbsTransferLimitConfigEntity;
 import com.pib.ibs.auth.model.dto.IbsTransferLimitConfigDto;
 import com.pib.ibs.auth.model.req.IbsLoginReq;
 import com.pib.ibs.auth.model.req.IbsTransferLimitChangeReq;
@@ -22,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/limit")
 public class IbsTransferLimitController {
 
-    private static Logger log = LoggerFactory.getLogger(IbsTransferLimitController.class);
+    private static final Logger log = LoggerFactory.getLogger(IbsTransferLimitController.class);
     @Autowired
     private IIbsTransferLimitConfigService transferLimitService;
 
@@ -31,12 +32,13 @@ public class IbsTransferLimitController {
 
     /**
      * 分也搜索查询限额设定列表
-     * @param query
-     * @return
+     *
+     * @param query 查询条件
+     * @return 查询结果
      */
     @PostMapping("/list")
     @ResponseBody
-    public IbsResultResp queryPage(@RequestBody IbsTransferLimitQueryReq query) {
+    public IbsResultResp<IbsTransferLimitConfigDto> queryPage(@RequestBody IbsTransferLimitQueryReq query) {
         int pageNum = query.getPageNum() != null ? query.getPageNum() : 1;
         int pageSize = query.getPageSize() != null ? query.getPageSize() : IbsConstant.PAGE_SIZE_DEFAULT;
 
@@ -61,12 +63,13 @@ public class IbsTransferLimitController {
 
     /**
      * 查询指定账户的限额设定
-     * @param configId
-     * @return
+     *
+     * @param configId 限额设定记录ID
+     * @return 限额设定详情
      */
     @GetMapping("/info/{configId}")
     @ResponseBody
-    public IbsResultResp queryPage(@PathVariable("configId") String configId) {
+    public IbsResultResp<IbsTransferLimitConfigEntity> queryPage(@PathVariable("configId") String configId) {
         if (StringUtils.isBlank(configId)) {
             return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
         }
@@ -78,12 +81,13 @@ public class IbsTransferLimitController {
 
     /**
      * 更新或保存指定账户限额设定
-     * @param req
-     * @return
+     *
+     * @param req 更新条件
+     * @return 更新结果
      */
     @PutMapping("/update")
     @ResponseBody
-    public IbsResultResp updateLimit(@RequestBody IbsTransferLimitChangeReq req) {
+    public IbsResultResp<Object> updateLimit(@RequestBody IbsTransferLimitChangeReq req) {
         if (req == null) {
             return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
         }
@@ -98,7 +102,7 @@ public class IbsTransferLimitController {
             loginReq.setPassword(req.getPassword());
             loginReq.setSuperAdmin("1");
 
-            IbsResultResp loginResp = loginService.login(loginReq);
+            IbsResultResp<Object> loginResp = loginService.login(loginReq);
             if (loginResp == null || loginResp.getCode() != IbsErrorCode.SUCCESS.getCode()) {
                 log.warn("管理员二次验证失败，username: {}", req.getUsername());
                 return IbsResultResp.error(IbsErrorCode.NOT_LOGIN_WITH_ADMIN, IbsAuthErrConstant.NOT_LOGIN_WITH_ADMIN);
@@ -114,12 +118,13 @@ public class IbsTransferLimitController {
 
     /**
      * 根据主键ID删除限额设置
-     * @param configId
-     * @return
+     *
+     * @param configId 限额设定记录ID
+     * @return 删除结果
      */
     @DeleteMapping("/delete")
     @ResponseBody
-    public IbsResultResp delete(@RequestParam("configId") String configId) {
+    public IbsResultResp<Object> delete(@RequestParam("configId") String configId) {
         if (StringUtils.isBlank(configId)) {
             return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
         }
@@ -128,7 +133,7 @@ public class IbsTransferLimitController {
         }
         try {
             log.info("删除限额配置，configId: {}", configId);
-            IbsResultResp result = transferLimitService.deleteById(Long.parseLong(configId));
+            IbsResultResp<Object> result = transferLimitService.deleteById(Long.parseLong(configId));
             log.info("删除限额配置完成，configId: {}, result: {}", configId, result.getCode());
             return result;
         } catch (Exception e) {
@@ -138,7 +143,8 @@ public class IbsTransferLimitController {
     }
 
     @GetMapping("/batch/mock")
-    public IbsResultResp batchMock(@RequestParam("count") String count) {
+    @ResponseBody
+    public IbsResultResp<Object> batchMock(@RequestParam("count") String count) {
         if (StringUtils.isBlank(count)) {
             return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
         }

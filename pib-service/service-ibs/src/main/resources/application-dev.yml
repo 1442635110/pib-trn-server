@@ -9,14 +9,14 @@ logging:
     com.sms.ibs: DEBUG
     com.baomidou.mybatisplus: DEBUG
 
-DB_MASTER_HOST: localhost
-DB_MASTER_USERNAME: root
-DB_MASTER_PASSWORD: password
+#DB_MASTER_HOST: localhost
+#DB_MASTER_USERNAME: root
+#DB_MASTER_PASSWORD: password
 
-DB_SLAVE_HOST: localhost
-DB_SLAVE_USERNAME: root
-DB_SLAVE_PASSWORD: password
+#DB_SLAVE_HOST: localhost
+#DB_SLAVE_USERNAME: root
+#DB_SLAVE_PASSWORD: password
 
-DB_SYS_HOST: localhost
-DB_SYS_USERNAME: root
-DB_SYS_PASSWORD: password
+#DB_SYS_HOST: localhost
+#DB_SYS_USERNAME: root
+#DB_SYS_PASSWORD: password

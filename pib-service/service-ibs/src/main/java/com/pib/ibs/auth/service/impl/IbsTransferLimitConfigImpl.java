@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
 
 @Service
 public class IbsTransferLimitConfigImpl implements IIbsTransferLimitConfigService {
-    private static Logger log = LoggerFactory.getLogger(IbsTransferLimitConfigImpl.class);
+    private static final Logger log = LoggerFactory.getLogger(IbsTransferLimitConfigImpl.class);
 
     @Autowired
     private IbsTransferLimitConfigMapper transferLimitConfigMapper;
@@ -48,12 +48,13 @@ public class IbsTransferLimitConfigImpl implements IIbsTransferLimitConfigServic
 
     /**
      * 限额设定（新增 or 更新）
+     *
      * @param req 限额设定请求实体
      * @return 设定结果
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public IbsResultResp limitConfigUpdate(IbsTransferLimitChangeReq req) {
+    public IbsResultResp<Object> limitConfigUpdate(IbsTransferLimitChangeReq req) {
         try {
             if (req == null || req.getUsername() == null) {
                 return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
@@ -149,7 +150,7 @@ public class IbsTransferLimitConfigImpl implements IIbsTransferLimitConfigServic
         configLogMapper.insert(configLog);
     }
 
-    public IbsResultResp queryPage(Page page, IbsTransferLimitQueryReq query) {
+    public IbsResultResp<Object> queryPage(Page page, IbsTransferLimitQueryReq query) {
         if (query == null) {
             query = new IbsTransferLimitQueryReq();
         }
@@ -157,10 +158,10 @@ public class IbsTransferLimitConfigImpl implements IIbsTransferLimitConfigServic
         if (query.getUserId() != null) {
             queryWrapper.eq(IbsTransferLimitConfigEntity::getUserId, query.getUserId());
         }
-        if (query.getMaxDailyLimit() != null && query.getMaxDailyLimit().compareTo(BigDecimal.ZERO)>0 ) {
+        if (query.getMaxDailyLimit() != null && query.getMaxDailyLimit().compareTo(BigDecimal.ZERO) > 0) {
             queryWrapper.le(IbsTransferLimitConfigEntity::getDailyLimit, query.getMaxDailyLimit());
         }
-        if (query.getMinDailyLimit() != null && query.getMinDailyLimit().compareTo(BigDecimal.ZERO)>0 ) {
+        if (query.getMinDailyLimit() != null && query.getMinDailyLimit().compareTo(BigDecimal.ZERO) > 0) {
             queryWrapper.ge(IbsTransferLimitConfigEntity::getDailyLimit, query.getMinDailyLimit());
         }
         if (query.getMaxSingleLimit() != null && query.getMaxSingleLimit().compareTo(BigDecimal.ZERO)>0 ) {
@@ -180,25 +181,25 @@ public class IbsTransferLimitConfigImpl implements IIbsTransferLimitConfigServic
             BeanUtils.copyProperties(record, dto);
             return dto;
         }).collect(Collectors.toList());
-        Page dtoPage = new Page(recordPage.getCurrent(), recordPage.getSize(), recordPage.getTotal());
+        Page<IbsTransferLimitConfigDto> dtoPage = new Page<>(recordPage.getCurrent(), recordPage.getSize(), recordPage.getTotal());
         dtoPage.setRecords(dtoList);
         return IbsResultResp.success(dtoPage);
     }
 
     @Override
-    public IbsResultResp selectById(Long configId) {
+    public IbsResultResp<Object> selectById(Long configId) {
         return IbsResultResp.success(transferLimitConfigMapper.selectById(configId));
     }
 
     @Override
-    public IbsResultResp deleteById(Long configId) {
+    public IbsResultResp<Object> deleteById(Long configId) {
         return IbsResultResp.success(transferLimitConfigMapper.deleteById(configId));
     }
 
     @Override
-    public IbsResultResp batchMock(Long count) {
+    public IbsResultResp<Object> batchMock(Long count) {
         try {
-            if(count == null || count <= 0) {
+            if (count == null || count <= 0) {
                 return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
             }
 
@@ -221,14 +222,15 @@ public class IbsTransferLimitConfigImpl implements IIbsTransferLimitConfigServic
 
             // mock account
             List<IbsAccountEntity> accountList = new ArrayList<>();
-            IbsAccountEntity entity = null;
+            IbsAccountEntity entity;
             int saveAccountNum = 0;
+            String cardNumberPrefixRandom = RandomStringUtils.randomNumeric(6);
             for (int i = 0; i < count; i++) {
                 entity = new IbsAccountEntity();
                 entity.setUserId(queryUser.getUserId());
                 entity.setAccountType(IbsConstant.CARD_TYPE_1);
-                entity.setCardNumber(String.format("62%s%011d",RandomStringUtils.randomNumeric(4), i));
-                entity.setBalance(new BigDecimal(ThreadLocalRandom.current().nextFloat(100000, 10000000)));
+                entity.setCardNumber(String.format("62%s%09d", cardNumberPrefixRandom, i + 1));
+                entity.setBalance(BigDecimal.valueOf(ThreadLocalRandom.current().nextFloat(100000, 10000000)));
                 accountList.add(entity);
                 if (i != 0 && i % 100 == 0) {
                     saveAccountNum += insertAccountBatch(accountList);
