@@ -1,8 +1,5 @@
 package com.pib.common.datasource.util;
 
-
-import lombok.extern.slf4j.Slf4j;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
@@ -17,7 +14,6 @@ import java.util.List;
  * @date 2025.06.19
  * @version 1.0.0.1
  */
-@Slf4j
 public class SmsConvertUtils {
 
 	private static Logger log = LoggerFactory.getLogger(SmsConvertUtils.class);

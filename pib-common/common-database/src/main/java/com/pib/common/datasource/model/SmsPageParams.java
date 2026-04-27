@@ -1,13 +1,9 @@
 package com.pib.common.datasource.model;
 
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 /**
  * 分页查询通用参数
  */
-@Data
-@NoArgsConstructor
 public class SmsPageParams<T> {
 
     //当前页码默认值

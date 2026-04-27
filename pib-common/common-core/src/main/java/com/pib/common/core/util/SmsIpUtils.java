@@ -1,7 +1,6 @@
 package com.pib.common.core.util;
 
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
 
 import java.net.Inet6Address;
 import java.net.InetAddress;
@@ -9,7 +8,6 @@ import java.net.NetworkInterface;
 import java.util.Enumeration;
 import java.util.regex.Pattern;
 
-@Slf4j
 public class SmsIpUtils {
 
     private static final String ANY_HOST = "0.0.0.0";

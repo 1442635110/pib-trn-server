@@ -1,7 +1,6 @@
 package com.pib.common.core.base.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -9,7 +8,6 @@ import java.io.Serializable;
 /**
  * 异常信息封装数据对象
  */
-@Data
 @Schema(description = "异常响应数据")
 public class SmsBaseErrResp implements Serializable {
 

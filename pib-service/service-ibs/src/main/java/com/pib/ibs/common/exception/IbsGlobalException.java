@@ -5,8 +5,6 @@ import com.pib.ibs.auth.constant.IbsAuthErrConstant;
 import com.pib.ibs.common.err.IbsErrorCode;
 import com.pib.ibs.common.resp.IbsResultResp;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -18,7 +16,6 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
  * @author sunpeishuo
  * @date 2026/4/11
  */
-@Slf4j
 @RestControllerAdvice
 public class IbsGlobalException extends SmsGlobalExceptionHander {
 	

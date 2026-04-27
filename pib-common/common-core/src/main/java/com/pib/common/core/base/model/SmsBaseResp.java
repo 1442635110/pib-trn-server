@@ -6,13 +6,11 @@ import com.pib.common.core.error.ISmsErrCode;
 import com.pib.common.core.langue.SmsI18nMessageUtil;
 import com.pib.common.core.util.SmsStringUtils;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Date;
 
-@Data
 public class SmsBaseResp<T> implements Serializable {
 
     @Serial

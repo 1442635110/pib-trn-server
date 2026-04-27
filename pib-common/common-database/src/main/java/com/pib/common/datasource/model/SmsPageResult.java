@@ -1,9 +1,5 @@
 package com.pib.common.datasource.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -12,10 +8,6 @@ import java.util.List;
 /**
  * 分页查询结果模型
  */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-@ToString
 public class SmsPageResult<T> implements Serializable {
 
     @Serial

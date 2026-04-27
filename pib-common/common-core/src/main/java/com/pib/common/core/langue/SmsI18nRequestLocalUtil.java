@@ -3,7 +3,6 @@ package com.pib.common.core.langue;
 import com.pib.common.core.tl.SmsVariableThreadLocal;
 import com.pib.common.core.util.SmsLocaleUtils;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,7 +10,6 @@ import org.springframework.util.StringUtils;
 
 import java.util.Locale;
 
-@Slf4j
 public class SmsI18nRequestLocalUtil {
 	
 	private static Logger log = LoggerFactory.getLogger(SmsI18nRequestLocalUtil.class);
