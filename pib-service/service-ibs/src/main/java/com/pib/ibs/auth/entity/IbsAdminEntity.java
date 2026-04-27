@@ -6,7 +6,7 @@ import com.pib.common.datasource.entity.SmsBaseEntity;
 import java.io.Serial;
 import java.util.Date;
 
-@TableName("tb_ibs_admin_info")
+@TableName("ibs_admin_info")
 public class IbsAdminEntity extends SmsBaseEntity {
 
     @Serial

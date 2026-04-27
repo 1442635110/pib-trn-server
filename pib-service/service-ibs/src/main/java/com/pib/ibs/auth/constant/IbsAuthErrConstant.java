@@ -24,4 +24,28 @@ public class IbsAuthErrConstant {
     
     /* 用户为登录 */
     public static final String NO_LOGIN = "AUTH_001";
+
+    public static final String INVALID_PARAMS = "SE_001";
+
+    public static final String INVALID_CARD_NUMBER = "SE_002";
+
+    /* 未登录管理员 401 */
+    public static final String NOT_LOGIN_WITH_ADMIN = "AUTH_002";
+
+    /* 单笔限额超限 400 */
+    public static final String SINGLE_TXN_LIMIT_EXCEED = "CONFIG_001";
+
+    /* 单日限额超限 400 */
+    public static final String DAILY_TXN_LIMIT_EXCEED = "CONFIG_002";
+
+    /* 管理员密码错误 401 */
+    public static final String ADMIN_ERROR_PASSWORD = "CONFIG_003";
+
+    /* 输入非数字 400 */
+    public static final String INPUT_NOT_NUMBER = "CONFIG_004";
+
+    /* 保存失败 500 */
+    public static final String SAVE_FAILED = "CONFIG_005";
+
+
 }
