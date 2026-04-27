@@ -23,6 +23,17 @@ public interface IIbsAccountService extends IService<IbsAccountEntity> {
 	 * @date 2026年4月23日 15:28:55
 	 */
 	IbsAccountVO getAccountByUserId(Long userId);
+
+	/**
+	 * @MethodName: openAccount
+	 * @Description: 开户
+	 * @param userId
+	 * @param mockCardNo
+	 * @return void 返回值说明
+	 * @author user
+	 * @date 2026年4月27日 17:10:24
+	 */
+	void openAccount(Long userId, String mockCardNo);
 	
 	
 
