@@ -1,4 +1,4 @@
-package com.pib.ibs.user.service;
+package com.pib.ibs.auth.service;
 
 import java.util.Map;
 
@@ -35,6 +35,6 @@ public interface IIbsUserLoginService extends IService<IbsUserEntity> {
 	 * @author user
 	 * @date 2026年4月23日 16:24:15
 	 */
-	IbsResultResp<String> logout();
+	IbsResultResp<String> logout(String token);
 
 }

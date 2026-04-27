@@ -24,7 +24,7 @@ public class IbsLoginServiceImpl implements IIbsLoginService {
     IbsAdminEntityMapper ibsAdminEntityMapper;
 
     @Override
-    public IbsResultResp login(IbsLoginReq ibsLoginReq) {
+    public IbsResultResp<String> login(IbsLoginReq ibsLoginReq) {
         String username = ibsLoginReq.getUsername();
         String password = ibsLoginReq.getPassword();
 

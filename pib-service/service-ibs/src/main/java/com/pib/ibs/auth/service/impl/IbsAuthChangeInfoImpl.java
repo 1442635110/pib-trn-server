@@ -1,10 +1,7 @@
 package com.pib.ibs.auth.service.impl;
 
-import java.beans.Transient;
-
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.kafka.KafkaProperties.Admin;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,12 +9,11 @@ import org.springframework.transaction.annotation.Transactional;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.pib.ibs.auth.constant.IbsAuthErrConstant;
 import com.pib.ibs.auth.constant.IbsConstant;
-import com.pib.ibs.auth.entity.IbsAccountEntity;
+import com.pib.ibs.account.entity.IbsAccountEntity;
 import com.pib.ibs.auth.entity.IbsAdminEntity;
-import com.pib.ibs.auth.mapper.IbsAccountEntityMapper;
+import com.pib.ibs.account.mapper.IbsAccountEntityMapper;
 import com.pib.ibs.auth.mapper.IbsAdminEntityMapper;
 import com.pib.ibs.auth.model.dto.IbsAdminChangeInfoDto;
-import com.pib.ibs.auth.model.dto.IbsAdminDto;
 import com.pib.ibs.auth.service.IIbsAuthChangeInfoService;
 import com.pib.ibs.common.err.IbsErrorCode;
 import com.pib.ibs.common.resp.IbsResultResp;

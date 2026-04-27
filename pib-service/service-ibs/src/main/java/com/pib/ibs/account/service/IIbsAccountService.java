@@ -1,7 +1,7 @@
 package com.pib.ibs.account.service;
 
 import com.pib.ibs.account.entity.IbsAccountEntity;
-
+import com.pib.ibs.account.model.vo.IbsAccountVO;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 /**
@@ -22,7 +22,7 @@ public interface IIbsAccountService extends IService<IbsAccountEntity> {
 	 * @author user
 	 * @date 2026年4月23日 15:28:55
 	 */
-	IbsAccountEntity getAccountByUserId(Long userId);
+	IbsAccountVO getAccountByUserId(Long userId);
 	
 	
 

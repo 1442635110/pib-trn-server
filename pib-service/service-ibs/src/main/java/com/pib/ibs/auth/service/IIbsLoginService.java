@@ -5,5 +5,5 @@ import com.pib.ibs.common.resp.IbsResultResp;
 
 public interface IIbsLoginService {
 
-    IbsResultResp login(IbsLoginReq ibsLoginReq);
+    IbsResultResp<String> login(IbsLoginReq ibsLoginReq);
 }
