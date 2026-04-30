@@ -4,25 +4,27 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.mindrot.jbcrypt.BCrypt;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.pib.ibs.auth.constant.IbsAuthErrConstant;
-import com.pib.ibs.auth.constant.IbsAuthLoginConstant;
-import com.pib.ibs.user.constant.IbsUserStatusConstant;
 import com.pib.ibs.user.entity.IbsUserEntity;
 import com.pib.ibs.user.mapper.IbsUserEntityMapper;
-import com.pib.common.core.util.SmsEncryptUtils;
-import com.pib.ibs.account.model.vo.IbsAccountVO;
-import com.pib.ibs.account.service.IIbsAccountService;
-import com.pib.ibs.auth.model.req.IbsLoginReq;
+import com.pib.ibs.user.model.dto.IbsUserChangeInfoDto;
+import com.pib.ibs.user.model.vo.IbsAccountVo;
+import com.pib.ibs.user.service.IIbsAccountService;
+import com.pib.ibs.common.constant.IbsAuthErrConstant;
+import com.pib.ibs.common.constant.IbsAuthLoginConstant;
+import com.pib.ibs.common.constant.IbsConstant;
 import com.pib.ibs.common.err.IbsErrorCode;
 import com.pib.ibs.common.resp.IbsResultResp;
-import com.pib.ibs.common.utils.JwtUtil;
+import com.pib.ibs.common.util.JwtUtil;
+import com.pib.ibs.auth.model.req.IbsLoginReq;
 import com.pib.ibs.auth.service.IIbsUserLoginService;
 
 /**
@@ -50,7 +52,7 @@ public class IbsUserLoginServiceImpl extends ServiceImpl<IbsUserEntityMapper, Ib
 		String username = ibsLoginReq.getUsername();
 		String password = ibsLoginReq.getPassword();
 
-		if (username.isBlank() || password.isBlank()) {
+		if (!StringUtils.hasText(username) || !StringUtils.hasText(password)) {
 			return IbsResultResp.error(IbsErrorCode.LOGIN_EMPTY,
 					IbsAuthErrConstant.USER_ACCOUNT_AND_PASSWORD_NOT_EXIST);
 		}
@@ -77,7 +79,7 @@ public class IbsUserLoginServiceImpl extends ServiceImpl<IbsUserEntityMapper, Ib
 			}
 			// 用户状态校验
 			Integer status = userEntity.getStatus();
-			if (IbsUserStatusConstant.USER_ACCOUNT_STATUS_DISABLE.equals(status) || status == null) {
+			if (IbsConstant.STATUS_0.equals(status) || status == null) {
 				return IbsResultResp.error(IbsErrorCode.LOGIN_DISABLED, IbsAuthErrConstant.USER_ACCOUNT_DISABLED);
 			}
 
@@ -90,20 +92,20 @@ public class IbsUserLoginServiceImpl extends ServiceImpl<IbsUserEntityMapper, Ib
 			}
 
 			// 密码校验
-			if (!SmsEncryptUtils.md5(password).equals(userEntity.getPassword())) {
+			if (!BCrypt.checkpw(password, userEntity.getPassword())) {
 				Integer loginErrorCount = 0;
 				loginErrorCount = userEntity.getLoginErrorCount() == null ? 1 : userEntity.getLoginErrorCount() + 1;
 				userEntity.setLoginErrorCount(loginErrorCount);
-				if (loginErrorCount >= IbsAuthLoginConstant.PWD_ERROR_MAX_COUNT) {
+				if (loginErrorCount >= IbsAuthLoginConstant.USER_PWD_ERROR_MAX_COUNT) {
 					userEntity.setLockTime(new Date());
 				}
 				ibsUserEntityMapper.updateById(userEntity);
-				if (loginErrorCount >= IbsAuthLoginConstant.PWD_ERROR_MAX_COUNT) {
+				if (loginErrorCount >= IbsAuthLoginConstant.USER_PWD_ERROR_MAX_COUNT) {
 					return IbsResultResp.error(IbsErrorCode.LOGIN_LOCKED, IbsAuthErrConstant.USER_ACCOUNT_LOCKED,
-							String.valueOf(IbsAuthLoginConstant.LOCK_HOUR));
+							String.valueOf(IbsAuthLoginConstant.USER_LOCK_HOUR));
 				} else {
-					return IbsResultResp.error(IbsErrorCode.PWD_ERROR_TRY_AGEIN, IbsAuthErrConstant.USER_PASSWORD_ERROR,
-							String.valueOf(IbsAuthLoginConstant.PWD_ERROR_MAX_COUNT - loginErrorCount));
+					return IbsResultResp.error(IbsErrorCode.PWD_ERROR_TRY_AGAIN, IbsAuthErrConstant.USER_PASSWORD_ERROR,
+							String.valueOf(IbsAuthLoginConstant.USER_PWD_ERROR_MAX_COUNT - loginErrorCount));
 				}
 			} else {
 				// 登录成功
@@ -112,10 +114,10 @@ public class IbsUserLoginServiceImpl extends ServiceImpl<IbsUserEntityMapper, Ib
 				ibsUserEntityMapper.updateById(userEntity);
 
 				// 生成JWT（30分钟自动退出）
-				String token = JwtUtil.createToken(userEntity.getUserId());
+				String token = JwtUtil.createToken(userEntity.getUserId(), IbsConstant.TYPE_USER);
 
 				// 获取账号信息
-				IbsAccountVO ibsAccountVO = iIbsAccountService.getAccountByUserId(userEntity.getUserId());
+				IbsAccountVo ibsAccountVO = iIbsAccountService.getAccountByUserId(userEntity.getUserId());
 
 				Map<String, Object> result = new HashMap<>();
 
@@ -149,7 +151,7 @@ public class IbsUserLoginServiceImpl extends ServiceImpl<IbsUserEntityMapper, Ib
 		long currentTime = System.currentTimeMillis();
 		long lockTimeMillis = lockTime.getTime();
 		long hoursDiff = (currentTime - lockTimeMillis) / IbsAuthLoginConstant.ONE_HOUR_MILLIS;
-		return hoursDiff < IbsAuthLoginConstant.LOCK_HOUR;
+		return hoursDiff < IbsAuthLoginConstant.USER_LOCK_HOUR;
 	}
 
 	private int getLockTimeRemaining(Date lockTime) {
@@ -159,11 +161,44 @@ public class IbsUserLoginServiceImpl extends ServiceImpl<IbsUserEntityMapper, Ib
 		long currentTime = System.currentTimeMillis();
 		long lockTimeMillis = lockTime.getTime();
 		long hoursDiff = (currentTime - lockTimeMillis) / IbsAuthLoginConstant.ONE_HOUR_MILLIS;
-		return IbsAuthLoginConstant.LOCK_HOUR - (int) hoursDiff;
+		return IbsAuthLoginConstant.USER_LOCK_HOUR - (int) hoursDiff;
 	}
 
 	@Override
-	public IbsResultResp<String> logout(String token) {
-		return IbsResultResp.success("退出成功");
+	public IbsResultResp<String> logout() {
+		return IbsResultResp.success(IbsConstant.MSG_LOGOUT_SUCCESS);
+	}
+
+	@Override
+	public IbsResultResp<String> updateUserPwd(IbsUserChangeInfoDto dto) {
+
+		IbsUserEntity ibsUserEntity = null;
+
+		// 根据手机号去查找用户
+		if (IbsAuthLoginConstant.PHONE_PATTERN.matcher(dto.getPhone()).matches()) {
+			ibsUserEntity = getUserByPhone(dto.getPhone());
+		}
+		// 根据身份证去查找用户
+		else if (IbsAuthLoginConstant.ID_CARD_PATTERN.matcher(dto.getIdCard()).matches()) {
+			ibsUserEntity = getUserByIdCard(dto.getIdCard());
+		}
+
+		if (ibsUserEntity == null) {
+			return IbsResultResp.error(IbsErrorCode.LOGIN_USER_NOT_EXIST, IbsAuthErrConstant.USER_ACCOUNT_NOT_EXIST);
+		}
+
+		if (!BCrypt.checkpw(dto.getOldPassword(), ibsUserEntity.getPassword())) {
+			return IbsResultResp.error(IbsErrorCode.PWD_OLD_ERROR, IbsAuthErrConstant.USER_OLD_PASSWORD_MISMATCH);
+		}
+
+		ibsUserEntity.setPassword(BCrypt.hashpw(dto.getNewPassword(), BCrypt.gensalt()));
+
+		int rows = ibsUserEntityMapper.updateById(ibsUserEntity);
+
+		if (rows <= 0) {
+			return IbsResultResp.error(IbsErrorCode.SERVER_ERROR,IbsAuthErrConstant.SYS_ERROR);
+		}
+
+		return IbsResultResp.success(IbsConstant.MSG_CHANGE_PWD_SUCCESS);
 	}
 }

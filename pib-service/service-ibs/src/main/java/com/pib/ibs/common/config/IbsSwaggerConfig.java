@@ -7,11 +7,8 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class IbsSwaggerConfig {
 
-	  @Bean
-	    public GroupedOpenApi loginApi() {
-	        return GroupedOpenApi.builder()
-	                .group("auth")
-	                .pathsToMatch("/**", "/ibs/**")
-	                .build();
-	    }
+	@Bean
+	GroupedOpenApi loginApi() {
+		return GroupedOpenApi.builder().group("auth").pathsToMatch("/**", "/ibs/**").build();
+	}
 }

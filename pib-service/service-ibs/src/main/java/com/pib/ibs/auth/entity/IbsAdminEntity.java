@@ -10,33 +10,33 @@ import java.util.Date;
 @TableName("tb_ibs_admin_info")
 public class IbsAdminEntity extends SmsBaseEntity {
 
-    @Serial
-    private static final long serialVersionUID = -8866599734819151284L;
+	@Serial
+	private static final long serialVersionUID = -8866599734819151284L;
 
-    /* 管理员唯一标识 */
-    @TableId
-    private Long adminId;
+	/* 管理员唯一标识 */
+	@TableId
+	private Long adminId;
 
-    /* 管理员账号 */
-    private String username;
+	/* 管理员账号 */
+	private String username;
 
-    /* 密码（BCrypt加密） */
-    private String password;
+	/* 密码（BCrypt加密） */
+	private String password;
 
-    /* 管理员姓名 */
-    private String realName;
+	/* 管理员姓名 */
+	private String realName;
 
-    /* 账户状态：1-正常，0-禁用 */
-    private Integer status;
+	/* 账户状态：1-正常，0-禁用 */
+	private Integer status;
 
-    /* 连续登录错误次数 */
-    private Integer loginErrorCount;
+	/* 连续登录错误次数 */
+	private Integer loginErrorCount;
 
-    /* 账户锁定时间 */
-    private Date lockTime;
+	/* 账户锁定时间 */
+	private Date lockTime;
 
-    /* 创建时间 */
-    private Date createdTime;
+	/* 创建时间 */
+	private Date createdTime;
 
 	public Long getAdminId() {
 		return adminId;
@@ -101,5 +101,5 @@ public class IbsAdminEntity extends SmsBaseEntity {
 	public void setCreatedTime(Date createdTime) {
 		this.createdTime = createdTime;
 	}
-    
+
 }

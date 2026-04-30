@@ -5,23 +5,23 @@ import java.io.Serial;
 
 public class IbsLoginReq extends SmsBaseReq {
 
-    @Serial
-    private static final long serialVersionUID = 9004758248534566567L;
+	@Serial
+	private static final long serialVersionUID = 9004758248534566567L;
 
-    /**
-     * 用户名
-     */
-    private String username;
+	/**
+	 * 用户名
+	 */
+	private String username;
 
-    /**
-     * 密码
-     */
-    private String password;
+	/**
+	 * 密码
+	 */
+	private String password;
 
-    /**
-     * 超级管理员 0-非超级管理员 1-超级管理员
-     */
-    private String superAdmin;
+	/**
+	 * 超级管理员 0-非超级管理员 1-超级管理员
+	 */
+	private String superAdmin;
 
 	public String getUsername() {
 		return username;
@@ -46,6 +46,5 @@ public class IbsLoginReq extends SmsBaseReq {
 	public void setSuperAdmin(String superAdmin) {
 		this.superAdmin = superAdmin;
 	}
-    
-    
+
 }

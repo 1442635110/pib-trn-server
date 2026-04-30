@@ -7,8 +7,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.pib.ibs.common.resp.IbsResultResp;
-import com.pib.ibs.user.entity.IbsUserEntity;
+import com.pib.ibs.user.model.dto.IbsUserRegisterDto;
+import com.pib.ibs.user.model.vo.IbsUserAccountVo;
 import com.pib.ibs.user.service.IIbsUserService;
+
+import jakarta.validation.Valid;
 
 /**
  * <p>
@@ -26,7 +29,7 @@ public class IbsUserController {
 	IIbsUserService userService;
 
 	@PostMapping("/register")
-	public IbsResultResp<Long> register(@RequestBody IbsUserEntity user) {
+	public IbsResultResp<IbsUserAccountVo> register(@Valid @RequestBody IbsUserRegisterDto user) {
 		return userService.registerUser(user);
 	}
 

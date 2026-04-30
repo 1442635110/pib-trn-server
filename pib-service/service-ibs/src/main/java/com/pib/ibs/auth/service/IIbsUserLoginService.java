@@ -3,10 +3,10 @@ package com.pib.ibs.auth.service;
 import java.util.Map;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.pib.ibs.account.entity.IbsAccountEntity;
 import com.pib.ibs.auth.model.req.IbsLoginReq;
 import com.pib.ibs.common.resp.IbsResultResp;
 import com.pib.ibs.user.entity.IbsUserEntity;
+import com.pib.ibs.user.model.dto.IbsUserChangeInfoDto;
 
 /**
  * <p>
@@ -35,6 +35,16 @@ public interface IIbsUserLoginService extends IService<IbsUserEntity> {
 	 * @author user
 	 * @date 2026年4月23日 16:24:15
 	 */
-	IbsResultResp<String> logout(String token);
+	IbsResultResp<String> logout();
+
+	/**
+	 * @MethodName: updateUserPwd
+	 * @Description: 修改用户密码
+	 * @param dto
+	 * @return IbsResultResp 返回修改结果
+	 * @author user
+	 * @date 2026年4月28日 12:19:27
+	 */
+	IbsResultResp<String> updateUserPwd(IbsUserChangeInfoDto dto);
 
 }

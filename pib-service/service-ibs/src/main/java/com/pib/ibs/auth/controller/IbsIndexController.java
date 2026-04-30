@@ -6,8 +6,8 @@ import org.springframework.web.servlet.view.RedirectView;
 
 @Controller
 public class IbsIndexController {
-    @GetMapping("/")
-    public RedirectView index() {
-        return new RedirectView("/ibs/page/login.html");
-    }
+	@GetMapping("/")
+	public RedirectView index() {
+		return new RedirectView("/ibs/page/login.html");
+	}
 }

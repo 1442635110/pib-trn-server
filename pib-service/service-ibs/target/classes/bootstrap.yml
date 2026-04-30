@@ -1,5 +1,0 @@
-logging:
-  config: classpath:logback-spring.xml
-  file:
-    name: ibs
-    path: /ibs/log

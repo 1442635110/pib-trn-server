@@ -8,3 +8,13 @@ logging:
     root: INFO
     com.sms.ibs: DEBUG
     com.baomidou.mybatisplus: DEBUG
+
+# ===================== JWT 配置 =====================
+ibs:
+  jwt:
+    secret: 12345678901234567890123456789012
+    expire-minutes: 30
+    # 1分钟 = 60秒
+    second-per-minute: 60
+    # 1秒 = 1000毫秒
+    millis-per-second: 1000
