@@ -1,14 +1,26 @@
 package com.pib.ibs.user.controller;
 
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.pib.ibs.common.constant.IbsAuthErrConstant;
+import com.pib.ibs.common.constant.IbsConstant;
+import com.pib.ibs.common.err.IbsErrorCode;
 import com.pib.ibs.common.resp.IbsResultResp;
+import com.pib.ibs.user.entity.IbsTransferLimitConfigEntity;
+import com.pib.ibs.user.model.dto.IbsTransferLimitConfigDto;
+import com.pib.ibs.user.model.req.IbsTransferLimitQueryReq;
 import com.pib.ibs.user.model.req.IbsUserRegisterReq;
+import com.pib.ibs.user.model.req.IbsUserinfoReq;
 import com.pib.ibs.user.model.vo.IbsUserAccountVo;
+import com.pib.ibs.user.model.vo.IbsUserinfoVo;
 import com.pib.ibs.user.service.IIbsUserService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -34,5 +46,37 @@ public class IbsUserController {
 	public IbsResultResp<IbsUserAccountVo> register(@Valid @RequestBody IbsUserRegisterReq user) {
 		return userService.registerUser(user);
 	}
+
+    /**
+     * 查询指定用户详情
+     */
+    @GetMapping("/info/{UserId}")
+    public IbsResultResp<IbsUserinfoVo> getUserById(@PathVariable("UserId") String userId) {
+    	if (StringUtils.isBlank(userId)) {
+			return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
+		}
+		if (!StringUtils.isNumeric(userId)) {
+			return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
+		}
+        return userService.selectById(Long.parseLong(userId));
+    }
+    
+    
+	 /**
+     * 分页查询用户列表
+     */
+    @PostMapping("/list")
+    public IbsResultResp<Page<IbsUserinfoVo>> queryPage(@RequestBody IbsUserinfoReq query) {
+        // 分页参数校验和默认值设置
+        int pageNum = query.getPageNum() == null || query.getPageNum() <= 0 ? 1 : query.getPageNum();
+        int pageSize = query.getPageSize() == null || query.getPageSize() <= 0 ? IbsConstant.PAGE_SIZE_DEFAULT : query.getPageSize();
+        if (pageSize > IbsConstant.PAGE_SIZE_MAX) {
+            pageSize = IbsConstant.PAGE_SIZE_MAX;
+        }
+        query.setPageNum(pageNum);
+        query.setPageSize(pageSize);
+        return userService.queryPage(query);
+    }
+
 
 }

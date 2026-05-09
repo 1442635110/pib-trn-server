@@ -16,8 +16,9 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.pib.ibs.user.entity.IbsUserEntity;
 import com.pib.ibs.user.mapper.IbsUserEntityMapper;
 import com.pib.ibs.user.model.dto.IbsUserChangeInfoDto;
-import com.pib.ibs.user.model.vo.IbsAccountVo;
+import com.pib.ibs.user.model.vo.IbsUserinfoVo;
 import com.pib.ibs.user.service.IIbsAccountService;
+import com.pib.ibs.user.service.IIbsUserService;
 import com.pib.ibs.common.constant.IbsAuthErrConstant;
 import com.pib.ibs.common.constant.IbsAuthLoginConstant;
 import com.pib.ibs.common.constant.IbsConstant;
@@ -45,7 +46,7 @@ public class IbsUserLoginServiceImpl extends ServiceImpl<IbsUserEntityMapper, Ib
 	IbsUserEntityMapper ibsUserEntityMapper;
 
 	@Autowired
-	IIbsAccountService iIbsAccountService;
+	IIbsUserService userService;
 
 	@Override
 	public IbsResultResp<Map<String, Object>> login(IbsLoginReq ibsLoginReq) {
@@ -114,15 +115,16 @@ public class IbsUserLoginServiceImpl extends ServiceImpl<IbsUserEntityMapper, Ib
 				ibsUserEntityMapper.updateById(userEntity);
 
 				// 生成JWT（30分钟自动退出）
-				String token = JwtUtil.createToken(userEntity.getUserId(), IbsConstant.TYPE_USER, userEntity.getUsername());
+				String token = JwtUtil.createToken(userEntity.getUserId(), IbsConstant.TYPE_USER,
+						userEntity.getUsername());
 
 				// 获取账号信息
-				IbsAccountVo ibsAccountVO = iIbsAccountService.getAccountByUserId(userEntity.getUserId());
+				IbsResultResp<IbsUserinfoVo> userinfo = userService.selectByUsername(userEntity.getUsername());
 
 				Map<String, Object> result = new HashMap<>();
 
 				result.put("token", token);
-				result.put("account", ibsAccountVO);
+				result.put("userinfo", userinfo);
 
 				return IbsResultResp.success((result));
 			}
@@ -196,7 +198,7 @@ public class IbsUserLoginServiceImpl extends ServiceImpl<IbsUserEntityMapper, Ib
 		int rows = ibsUserEntityMapper.updateById(ibsUserEntity);
 
 		if (rows <= 0) {
-			return IbsResultResp.error(IbsErrorCode.SERVER_ERROR,IbsAuthErrConstant.SYS_ERROR);
+			return IbsResultResp.error(IbsErrorCode.SERVER_ERROR, IbsAuthErrConstant.SYS_ERROR);
 		}
 
 		return IbsResultResp.success(IbsConstant.MSG_CHANGE_PWD_SUCCESS);
