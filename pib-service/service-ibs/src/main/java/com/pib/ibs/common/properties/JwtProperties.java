@@ -1,4 +1,4 @@
-package com.pib.ibs.common.config;
+package com.pib.ibs.common.properties;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;

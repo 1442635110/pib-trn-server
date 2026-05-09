@@ -92,7 +92,7 @@ public class IbsAdminLoginServiceImpl implements IIbsLoginService {
 				adminEntity.setLockTime(null);
 				adminEntity.setLoginErrorCount(0);
 				ibsAdminEntityMapper.updateById(adminEntity);
-				String token = JwtUtil.createToken(adminEntity.getAdminId(), IbsConstant.TYPE_ADMIN);
+				String token = JwtUtil.createToken(adminEntity.getAdminId(), IbsConstant.TYPE_ADMIN, adminEntity.getUsername());
 				return IbsResultResp.success(token);
 			}
 		} catch (Exception exception) {

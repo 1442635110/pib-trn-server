@@ -20,7 +20,7 @@ import com.pib.ibs.common.err.IbsErrorCode;
 import com.pib.ibs.common.resp.IbsResultResp;
 import com.pib.ibs.user.entity.IbsUserEntity;
 import com.pib.ibs.user.mapper.IbsUserEntityMapper;
-import com.pib.ibs.user.model.dto.IbsUserRegisterDto;
+import com.pib.ibs.user.model.req.IbsUserRegisterReq;
 import com.pib.ibs.user.model.vo.IbsAccountVo;
 import com.pib.ibs.user.model.vo.IbsUserAccountVo;
 
@@ -42,7 +42,7 @@ public class IbsUserServiceImpl extends ServiceImpl<IbsUserEntityMapper, IbsUser
 
 	@Override
 	@Transactional(propagation = Propagation.REQUIRED)
-	public IbsResultResp<IbsUserAccountVo> registerUser(IbsUserRegisterDto userDto) {
+	public IbsResultResp<IbsUserAccountVo> registerUser(IbsUserRegisterReq userDto) {
 
 		IbsUserEntity user = new IbsUserEntity();
 

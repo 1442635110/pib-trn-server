@@ -36,10 +36,12 @@ public class LoginInterceptor implements HandlerInterceptor {
 
 		Long userId = JwtUtil.getUserId(token);
 		Integer userType = JwtUtil.getUserType(token);
+		String username = JwtUtil.getUsername(token);
 
 		LoginUserDto loginUser = new LoginUserDto();
 		loginUser.setUserId(userId);
 		loginUser.setUserType(userType);
+		loginUser.setUsername(username);           
 
 		UserContext.setLoginUser(loginUser);
 

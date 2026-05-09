@@ -3,8 +3,6 @@ package com.pib.ibs.user.model.dto;
 import java.io.Serial;
 import java.io.Serializable;
 
-import com.baomidou.mybatisplus.annotation.TableId;
-
 import jakarta.validation.constraints.NotBlank;
 
 /**

@@ -10,6 +10,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.pib.common.datasource.entity.SmsBaseEntity;
 
 /**
  * <p>
@@ -20,7 +21,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
  * @since 2026-04-23
  */
 @TableName("tb_ibs_user_info")
-public class IbsUserEntity implements Serializable {
+public class IbsUserEntity extends SmsBaseEntity implements Serializable {
 
 	@Serial
 	private static final long serialVersionUID = -5476212802514064108L;
@@ -179,11 +180,4 @@ public class IbsUserEntity implements Serializable {
 		this.updatedTime = updatedTime;
 	}
 
-	@Override
-	public String toString() {
-		return "IbsUserEntity{" + "userId = " + userId + ", username = " + username + ", realName = " + realName
-				+ ", phone = " + phone + ", idCard = " + idCard + ", password = " + password + ", status = " + status
-				+ ", loginErrorCount = " + loginErrorCount + ", lockTime = " + lockTime + ", createdTime = "
-				+ createdTime + ", updatedTime = " + updatedTime + "}";
-	}
 }

@@ -17,6 +17,8 @@ public class IbsUserAccountVo implements Serializable {
 
 	@Serial
 	private static final long serialVersionUID = 576099809181654596L;
+	
+	private Long userId;
 
 	private String username;
 
@@ -96,6 +98,14 @@ public class IbsUserAccountVo implements Serializable {
 
 	public void setBalance(BigDecimal balance) {
 		this.balance = balance;
+	}
+
+	public Long getUserId() {
+		return userId;
+	}
+
+	public void setUserId(Long userId) {
+		this.userId = userId;
 	}
 
 }

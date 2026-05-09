@@ -14,7 +14,7 @@ import com.pib.ibs.common.interceptor.LoginInterceptor;
  * @date 2026年4月23日 17:08:05
  * @version 1.0
  */
-@Configuration
+@Configuration(proxyBeanMethods = false) 
 public class MvcConfig implements WebMvcConfigurer {
 
 	@Autowired

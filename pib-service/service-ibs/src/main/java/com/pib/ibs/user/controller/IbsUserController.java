@@ -7,10 +7,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.pib.ibs.common.resp.IbsResultResp;
-import com.pib.ibs.user.model.dto.IbsUserRegisterDto;
+import com.pib.ibs.user.model.req.IbsUserRegisterReq;
 import com.pib.ibs.user.model.vo.IbsUserAccountVo;
 import com.pib.ibs.user.service.IIbsUserService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 /**
@@ -23,13 +24,14 @@ import jakarta.validation.Valid;
  */
 @RestController
 @RequestMapping("/user")
+@Tag(name = "用户管理", description = "用户注册、用户个人信息查询")
 public class IbsUserController {
 
 	@Autowired
 	IIbsUserService userService;
 
 	@PostMapping("/register")
-	public IbsResultResp<IbsUserAccountVo> register(@Valid @RequestBody IbsUserRegisterDto user) {
+	public IbsResultResp<IbsUserAccountVo> register(@Valid @RequestBody IbsUserRegisterReq user) {
 		return userService.registerUser(user);
 	}
 

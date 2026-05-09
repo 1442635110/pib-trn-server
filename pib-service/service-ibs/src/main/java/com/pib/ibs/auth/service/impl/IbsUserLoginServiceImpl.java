@@ -114,7 +114,7 @@ public class IbsUserLoginServiceImpl extends ServiceImpl<IbsUserEntityMapper, Ib
 				ibsUserEntityMapper.updateById(userEntity);
 
 				// 生成JWT（30分钟自动退出）
-				String token = JwtUtil.createToken(userEntity.getUserId(), IbsConstant.TYPE_USER);
+				String token = JwtUtil.createToken(userEntity.getUserId(), IbsConstant.TYPE_USER, userEntity.getUsername());
 
 				// 获取账号信息
 				IbsAccountVo ibsAccountVO = iIbsAccountService.getAccountByUserId(userEntity.getUserId());

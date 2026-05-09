@@ -1,4 +1,4 @@
-package com.pib.ibs.user.model.dto;
+package com.pib.ibs.user.model.req;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -16,7 +16,7 @@ import jakarta.validation.constraints.Pattern;
  * @date 2026年4月28日 14:33:02
  * @version 1.0
  */
-public class IbsUserRegisterDto implements Serializable {
+public class IbsUserRegisterReq implements Serializable {
 
 	@Serial
 	private static final long serialVersionUID = -8105266672971854305L;

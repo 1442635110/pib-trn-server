@@ -1,12 +1,13 @@
 package com.pib.ibs.common.util;
 
-import com.pib.ibs.common.config.JwtProperties;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import com.pib.ibs.common.properties.JwtProperties;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
@@ -22,17 +23,18 @@ public class JwtUtil {
     // 注入配置
     private static JwtProperties jwtProperties;
 
-    // Spring 注入方式 → 让静态变量能拿到配置
+    // 让静态变量能拿到配置
     @Autowired
     public void setJwtProperties(JwtProperties jwtProperties) {
         JwtUtil.jwtProperties = jwtProperties;
     }
 
     // ===================== 静态方法 =====================
-    public static String createToken(Long userId, Integer userType) {
+    public static String createToken(Long userId, Integer userType, String username) {
         return Jwts.builder()
                 .subject(String.valueOf(userId))
-                .claim("userType", userType)
+                .claim("username", username)
+                .claim("userType", userType) 
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + getExpireMillis()))
                 .signWith(getSecretKey())
@@ -68,6 +70,15 @@ public class JwtUtil {
                 .getPayload();
         return claims.get("userType", Integer.class);
     }
+    
+    public static String getUsername(String token) {
+        Claims claims = Jwts.parser()
+                .verifyWith(getSecretKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+        return claims.get("username", String.class);
+    }
 
     // ===================== 私有静态方法 =====================
     private static SecretKey getSecretKey() {
@@ -79,4 +90,6 @@ public class JwtUtil {
     private static long getExpireMillis() {
         return jwtProperties.getExpireMinutes() * SECONDS_PER_MINUTE * MILLIS_PER_SECOND;
     }
+    
+    
 }

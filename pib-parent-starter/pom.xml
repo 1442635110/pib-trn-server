@@ -7,7 +7,7 @@
     <groupId>com.pib</groupId>
     <artifactId>pib-parent-starter</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>sms-parent-starter</name>
+    <name>pib-parent-starter</name>
     <url>http://sunpeishuo.top</url>
     <description>pib个人网银系统父工程</description>
     <packaging>pom</packaging>

@@ -3,7 +3,7 @@ package com.pib.ibs.user.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.pib.ibs.common.resp.IbsResultResp;
 import com.pib.ibs.user.entity.IbsUserEntity;
-import com.pib.ibs.user.model.dto.IbsUserRegisterDto;
+import com.pib.ibs.user.model.req.IbsUserRegisterReq;
 import com.pib.ibs.user.model.vo.IbsUserAccountVo;
 
 /**
@@ -23,6 +23,6 @@ public interface IIbsUserService extends IService<IbsUserEntity> {
 	 * @author user
 	 * @date 2026年4月27日 16:58:13
 	 */
-	IbsResultResp<IbsUserAccountVo> registerUser(IbsUserRegisterDto user);
+	IbsResultResp<IbsUserAccountVo> registerUser(IbsUserRegisterReq user);
 
 }

@@ -37,11 +37,11 @@ public class IbsGlobalException extends SmsGlobalExceptionHander {
 	}
 
 	@Override
-	@ExceptionHandler
-	public Object handler(Throwable ip_throwable, HttpServletRequest request) {
-		log.warn("全局异常处理, {}", ip_throwable.getMessage());
-		return super.handler(ip_throwable, request);
-	}
+    @ExceptionHandler
+    public Object handler(Throwable ip_throwable, HttpServletRequest request) {
+        log.error("全局异常捕获，请求URI: {}, 异常信息: {}", request.getRequestURI(), ip_throwable.getMessage(), ip_throwable);
+        return super.handler(ip_throwable, request);
+    }
 
 	@Override
 	public void saveLog(Exception exception, HttpServletRequest request) {

@@ -1,9 +1,11 @@
 package com.pib.ibs.user.entity;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.pib.common.datasource.entity.SmsBaseEntity;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -14,12 +16,9 @@ import java.util.Date;
  * <p>
  * 银行账户信息表
  * </p>
- *
- * @author user
- * @since 2026-04-23
  */
 @TableName("tb_ibs_account")
-public class IbsAccountEntity implements Serializable {
+public class IbsAccountEntity extends SmsBaseEntity implements Serializable {
 
 	@Serial
 	private static final long serialVersionUID = 1864155832739382475L;
@@ -58,12 +57,12 @@ public class IbsAccountEntity implements Serializable {
 	 * 账户状态：1-正常，0-冻结
 	 */
 	@TableField("status")
-	private Integer status;
+	private Integer status; 
 
 	/**
 	 * 开户时间
 	 */
-	@TableField("createdTime")
+	@TableField(value = "createdTime", fill = FieldFill.INSERT) 
 	private Date createdTime;
 
 	public Long getAccountId() {
@@ -122,10 +121,4 @@ public class IbsAccountEntity implements Serializable {
 		this.createdTime = createdTime;
 	}
 
-	@Override
-	public String toString() {
-		return "IbsAccountEntity{" + "accountId = " + accountId + ", userId = " + userId + ", cardNumber = "
-				+ cardNumber + ", accountType = " + accountType + ", balance = " + balance + ", status = " + status
-				+ ", createdTime = " + createdTime + "}";
-	}
 }
