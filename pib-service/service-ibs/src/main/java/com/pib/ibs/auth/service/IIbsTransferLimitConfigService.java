@@ -11,6 +11,9 @@ public interface IIbsTransferLimitConfigService {
     IbsResultResp limitConfigUpdate(IbsTransferLimitChangeReq req);
 
     /** 分页查询限额设置 */
+    IbsResultResp queryByPage(Page page);
+
+    /** 分页查询限额设置 */
     IbsResultResp queryPage(Page page, IbsTransferLimitQueryReq query);
 
     /** 根据ID查询限额设置 */

@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "登录")
 @RestController
 @RequestMapping("/auth")
-public class IbsAuthController {
+public class IbsLoginController {
 
     @Autowired
     IIbsLoginService iIbsLoginService;
@@ -30,6 +30,6 @@ public class IbsAuthController {
         if (ibsLoginReq == null || ibsLoginReq.getUsername() == null || ibsLoginReq.getPassword() == null){
             return IbsResultResp.error(IbsErrorCode.LOGIN_EMPTY, IbsAuthErrConstant.ADMIN_ACCOUNT_AND_PASSWORD_NOT_EXIST);
         }
-        return iIbsLoginService.login(ibsLoginReq);
+        return iIbsLoginService.adminLogin(ibsLoginReq);
     }
 }
