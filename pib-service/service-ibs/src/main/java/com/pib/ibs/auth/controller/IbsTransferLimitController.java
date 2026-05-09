@@ -15,6 +15,8 @@ import com.pib.ibs.common.err.IbsErrorCode;
 import com.pib.ibs.common.exception.IbsBusinessException;
 import com.pib.ibs.common.resp.IbsResultResp;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -26,6 +28,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 
 @Tag(name = "基础配置",description = "转账限额配置")
@@ -83,7 +87,7 @@ public class IbsTransferLimitController {
     @GetMapping("/configs")
     @Operation(summary = "配置列表查询",description = "转账限制配置列表查询",security = @SecurityRequirement(name = "Authorization"))
     @ResponseBody
-    public IbsResultResp<IbsTransferLimitConfigDto> queryByPage(
+    public IbsResultResp<IbsTransferLimitConfigDto> listConfigs(
             @Min(value = 1,message = "页面不能小于1")
             @RequestParam(name = "pageNum", defaultValue = "1") int pageNum,
             @Min(value = 1,message = "每页大小不能小于1")
@@ -104,7 +108,7 @@ public class IbsTransferLimitController {
     @GetMapping("/configs/{configId}")
     @Operation(summary = "配置详情查询",description = "指定配置id查询详情",security = @SecurityRequirement(name = "Authorization"))
     @ResponseBody
-    public IbsResultResp<IbsTransferLimitConfigEntity> queryPage(@Pattern (regexp = "^([1-9][0-9]{18})$") @PathVariable("configId") String configId) {
+    public IbsResultResp<IbsTransferLimitConfigEntity> getConfig(@Pattern (regexp = "^([1-9][0-9]{18})$") @PathVariable("configId") String configId) {
         if (StringUtils.isBlank(configId)) {
             return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
         }
@@ -122,8 +126,12 @@ public class IbsTransferLimitController {
      */
     @PutMapping("/configs")
     @Operation(summary = "配置更新",description = "转账限制配置更新",security = @SecurityRequirement(name = "Authorization"))
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "成功"),
+            @ApiResponse(responseCode = "400", description = "参数出错")
+    })
     @ResponseBody
-    public IbsResultResp<Object> updateLimit(@Valid @RequestBody IbsTransferLimitChangeReq req) {
+    public IbsResultResp<Object> updateConfig(@Valid @RequestBody IbsTransferLimitChangeReq req) {
         if (req == null) {
             throw new IbsBusinessException(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
         }
@@ -150,6 +158,49 @@ public class IbsTransferLimitController {
         }
     }
 
+//    @PatchMapping("/configs/{configId}")
+//    @Operation(summary = "配置部分更新",description = "转账限制配置部分更新",security = @SecurityRequirement(name = "Authorization"))
+//    public IbsResultResp<Object> patchConfig(@Pattern (regexp = "^([1-9][0-9]{18})$") @PathVariable("configId") String configId, @RequestBody Map<String, Object> updates) {
+//        return null;
+//    }
+
+
+    /**
+     * 初始化指定账户限额设定
+     *
+     * @param req 初始条件
+     * @return 更新结果
+     */
+    @PostMapping("/configs")
+    @Operation(summary = "配置创建",description = "初始化转账限制配置",security = @SecurityRequirement(name = "Authorization"))
+    @ResponseBody
+    public IbsResultResp<Object> createConfig(@Valid @RequestBody IbsTransferLimitChangeReq req) {
+        if (req == null) {
+            throw new IbsBusinessException(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
+        }
+
+        if (StringUtils.isBlank(req.getUsername()) || StringUtils.isBlank(req.getPassword())) {
+            throw new IbsBusinessException(IbsErrorCode.NOT_LOGIN_WITH_ADMIN, IbsAuthErrConstant.NOT_LOGIN_WITH_ADMIN);
+        }
+
+        IbsLoginReq loginReq = new IbsLoginReq();
+        loginReq.setUsername(req.getUsername());
+        loginReq.setPassword(req.getPassword());
+        loginReq.setSuperAdmin("1");
+        IbsResultResp<Object> loginResp = ibsAuthLoginService.login(loginReq);
+        if (loginResp == null || loginResp.getCode() != IbsErrorCode.SUCCESS.getCode()) {
+            log.warn("管理员二次验证失败，username: {}", req.getUsername());
+            throw new IbsBusinessException(IbsErrorCode.NOT_LOGIN_WITH_ADMIN,IbsAuthErrConstant.NOT_LOGIN_WITH_ADMIN);
+        }
+        log.info("管理员二次验证成功，username: {}", req.getUsername());
+
+        try {
+            return transferLimitService.limitConfigInit(req);
+        } catch (Exception e) {
+            throw e;
+        }
+    }
+
     /**
      * 根据主键ID删除限额设置
      *
@@ -159,7 +210,7 @@ public class IbsTransferLimitController {
     @DeleteMapping("/configs/{configId}")
     @Operation(summary = "配置删除",description = "指定配置id删除",security = @SecurityRequirement(name = "Authorization"))
     @ResponseBody
-    public IbsResultResp<Object> delete(@Pattern (regexp = "^([1-9][0-9]{18})$") @PathVariable("configId") String configId) {
+    public IbsResultResp<Object> deleteConfig(@Pattern (regexp = "^([1-9][0-9]{18})$") @PathVariable("configId") String configId) {
         if (StringUtils.isBlank(configId)) {
             return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
         }
