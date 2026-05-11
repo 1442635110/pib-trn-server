@@ -7,8 +7,14 @@ import com.pib.ibs.common.resp.IbsResultResp;
 
 public interface IIbsTransferLimitConfigService {
 
+    /** 初始化限额 */
+    IbsResultResp limitConfigInit(IbsTransferLimitChangeReq req);
+
     /** 修改限额 */
     IbsResultResp limitConfigUpdate(IbsTransferLimitChangeReq req);
+
+    /** 分页查询限额设置 */
+    IbsResultResp queryByPage(Page page);
 
     /** 分页查询限额设置 */
     IbsResultResp queryPage(Page page, IbsTransferLimitQueryReq query);

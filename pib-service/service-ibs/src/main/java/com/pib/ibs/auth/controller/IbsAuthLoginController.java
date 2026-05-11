@@ -30,7 +30,7 @@ public class IbsAuthLoginController {
 	
 
 	@PostMapping("/admin")
-	public IbsResultResp loginAdmin(@RequestBody IbsLoginReq ibsLoginReq) {
+	public IbsResultResp login(@RequestBody IbsLoginReq ibsLoginReq) {
 		if (null == ibsLoginReq) {
 			return IbsResultResp.error(IbsErrorCode.LOGIN_EMPTY, IbsAuthErrConstant.NOT_FOUND);
 		}

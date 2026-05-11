@@ -12,6 +12,7 @@ import com.pib.ibs.auth.model.req.IbsTransferLimitChangeReq;
 import com.pib.ibs.auth.model.req.IbsTransferLimitQueryReq;
 import com.pib.ibs.auth.service.IIbsTransferLimitConfigService;
 import com.pib.ibs.common.err.IbsErrorCode;
+import com.pib.ibs.common.exception.IbsBusinessException;
 import com.pib.ibs.common.resp.IbsResultResp;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -45,6 +46,65 @@ public class IbsTransferLimitConfigImpl implements IIbsTransferLimitConfigServic
     @Autowired
     private IbsUserMapper userMapper;
 
+    /**
+     * 限额初始化（新增）
+     *
+     * @param req 限额设定请求实体
+     * @return 设定结果
+     */
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public IbsResultResp<Object> limitConfigInit(IbsTransferLimitChangeReq req) {
+        try {
+            if (req.getSingleLimit() == null || req.getDailyLimit() == null) {
+                // 判断输入限额是否非数字
+                throw new IbsBusinessException(IbsErrorCode.INPUT_NOT_NUMBER, IbsAuthErrConstant.INPUT_NOT_NUMBER);
+            }
+
+            //TODO: 从登陆信息中校验是否管理员登陆,因目前未记录登陆信息，此处模拟传入userId用于校验
+            LambdaQueryWrapper<IbsAdminEntity> userQueryWrapper = new LambdaQueryWrapper<>();
+            userQueryWrapper.eq(IbsAdminEntity::getUsername, req.getUsername());
+            IbsAdminEntity adminEntity = adminEntityMapper.selectOne(userQueryWrapper);
+            if (adminEntity == null) {
+                throw new IbsBusinessException(IbsErrorCode.NOT_LOGIN_WITH_ADMIN, IbsAuthErrConstant.NOT_LOGIN_WITH_ADMIN);
+            }
+
+            // 查询当前账户信息
+            LambdaQueryWrapper<IbsAccountEntity> accountQueryWrapper = new LambdaQueryWrapper<>();
+            accountQueryWrapper.eq(IbsAccountEntity::getCardNumber, req.getCardNumber());
+            IbsAccountEntity account = accountMapper.selectOne(accountQueryWrapper);
+            if (account == null) {// 银行账号无效
+                throw new IbsBusinessException(IbsErrorCode.INVALID_CARD_NUMBER, IbsAuthErrConstant.INVALID_CARD_NUMBER);
+            }
+
+            // 查询当前账户生效的转账限额配置
+            LambdaQueryWrapper<IbsTransferLimitConfigEntity> limitQueryWrapper = new LambdaQueryWrapper<>();
+            limitQueryWrapper.eq(IbsTransferLimitConfigEntity::getAccountId, account.getAccountId());
+            limitQueryWrapper.eq(IbsTransferLimitConfigEntity::getCardNumber, req.getCardNumber());
+            IbsTransferLimitConfigEntity limitConfig = transferLimitConfigMapper.selectOne(limitQueryWrapper);
+            if (limitConfig != null) {
+                // 限额配置已存在，不需要初始化
+                throw new IbsBusinessException(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.SYS_ERROR);
+            }
+            limitConfig = getLimitConfig(req, account);
+            // 准备审计日志信息
+            IbsConfigLogEntity configLog = getIbsConfigLog(account, adminEntity, limitConfig);
+
+            // 新增限额
+            transferLimitConfigMapper.insert(limitConfig);
+            // 插入审计日志
+            configLogMapper.insert(configLog);
+            return IbsResultResp.success(limitConfig);
+        } catch (Exception exception) {
+            if (exception instanceof  IbsBusinessException) {
+                log.error("配置转账限额异常，username: {}", req.getUsername(), exception);
+                throw (IbsBusinessException) exception;
+            } else {
+                log.warn("配置转账限额异常，username: {}", req.getUsername(),exception);
+                throw new IbsBusinessException(IbsErrorCode.SAVE_FAILED, IbsAuthErrConstant.SAVE_FAILED);
+            }
+        }
+    }
 
     /**
      * 限额设定（新增 or 更新）
@@ -56,83 +116,84 @@ public class IbsTransferLimitConfigImpl implements IIbsTransferLimitConfigServic
     @Override
     public IbsResultResp<Object> limitConfigUpdate(IbsTransferLimitChangeReq req) {
         try {
-            if (req == null || req.getUsername() == null) {
-                return IbsResultResp.error(IbsErrorCode.INVALID_PARAMS, IbsAuthErrConstant.INVALID_PARAMS);
+            if (req.getSingleLimit() == null || req.getDailyLimit() == null) {
+                // 判断输入限额是否非数字
+                throw new IbsBusinessException(IbsErrorCode.INPUT_NOT_NUMBER, IbsAuthErrConstant.INPUT_NOT_NUMBER);
             }
+
             //TODO: 从登陆信息中校验是否管理员登陆,因目前未记录登陆信息，此处模拟传入userId用于校验
             LambdaQueryWrapper<IbsAdminEntity> userQueryWrapper = new LambdaQueryWrapper<>();
             userQueryWrapper.eq(IbsAdminEntity::getUsername, req.getUsername());
             IbsAdminEntity adminEntity = adminEntityMapper.selectOne(userQueryWrapper);
             if (adminEntity == null) {
-                return IbsResultResp.error(IbsErrorCode.NOT_LOGIN_WITH_ADMIN, IbsAuthErrConstant.NOT_LOGIN_WITH_ADMIN);
+                throw new IbsBusinessException(IbsErrorCode.NOT_LOGIN_WITH_ADMIN, IbsAuthErrConstant.NOT_LOGIN_WITH_ADMIN);
             }
 
             // 查询当前账户信息
             LambdaQueryWrapper<IbsAccountEntity> accountQueryWrapper = new LambdaQueryWrapper<>();
             accountQueryWrapper.eq(IbsAccountEntity::getCardNumber, req.getCardNumber());
             IbsAccountEntity account = accountMapper.selectOne(accountQueryWrapper);
-            if (account == null) {
-                // 银行账号无效
-                return IbsResultResp.error(IbsErrorCode.INVALID_CARD_NUMBER, IbsAuthErrConstant.INVALID_CARD_NUMBER);
+            if (account == null) {// 银行账号无效
+                throw new IbsBusinessException(IbsErrorCode.INVALID_CARD_NUMBER, IbsAuthErrConstant.INVALID_CARD_NUMBER);
             }
 
             // 查询当前账户生效的转账限额配置
             LambdaQueryWrapper<IbsTransferLimitConfigEntity> limitQueryWrapper = new LambdaQueryWrapper<>();
             limitQueryWrapper.eq(IbsTransferLimitConfigEntity::getAccountId, account.getAccountId());
             limitQueryWrapper.eq(IbsTransferLimitConfigEntity::getCardNumber, req.getCardNumber());
-
-            IbsConfigLogEntity configLog = new IbsConfigLogEntity();
-            configLog.setAccountId(account.getAccountId());
-            configLog.setUserId(account.getUserId());
-            configLog.setOperator(adminEntity.getAdminId().toString());
-            configLog.setCardNumber(account.getCardNumber());
-
-            IbsTransferLimitConfigEntity currentConfig = transferLimitConfigMapper.selectOne(limitQueryWrapper);
-            if (currentConfig == null) {
+            IbsTransferLimitConfigEntity limitConfig = transferLimitConfigMapper.selectOne(limitQueryWrapper);
+            if (limitConfig == null) {
                 // 当前账户限额不存在，则使用默认账户限额做更新设置
-                currentConfig = new IbsTransferLimitConfigEntity();
-                currentConfig.setAccountId(account.getAccountId());
-                currentConfig.setCardNumber(req.getCardNumber());
-                currentConfig.setUserId(account.getUserId());
-                currentConfig.setDailyLimit(new BigDecimal(IbsConstant.DAILY_TXN_LIMIT_DEF.toString()));
-                currentConfig.setSingleLimit(new BigDecimal(IbsConstant.SINGLE_TXN_LIMIT_DEF.toString()));
-            }
-            configLog.setOldDailyLimit(new BigDecimal(currentConfig.getDailyLimit().toString()));
-            configLog.setOldSingleLimit(new BigDecimal(currentConfig.getSingleLimit().toString()));
-
-            if (req.getSingleLimit() == null && req.getDailyLimit() == null) {
-                // 判断输入限额是否非数字
-                return IbsResultResp.error(IbsErrorCode.INPUT_NOT_NUMBER, IbsAuthErrConstant.INPUT_NOT_NUMBER);
-            }
-
-            if (req.getSingleLimit() != null && (req.getSingleLimit().compareTo(IbsConstant.SINGLE_TXN_LIMIT_MAX) > 0
-                    || req.getSingleLimit().compareTo(IbsConstant.SINGLE_TXN_LIMIT_MIN) < 0)) {
-                // 判断单笔限额设定是否超出范围
-                return IbsResultResp.error(IbsErrorCode.SINGLE_TXN_LIMIT_EXCEED, IbsAuthErrConstant.SINGLE_TXN_LIMIT_EXCEED);
+                limitConfig = getLimitConfig(req, account);
             } else {
-                currentConfig.setSingleLimit(new BigDecimal(req.getSingleLimit().toString()));
-                configLog.setNewSingleLimit(new BigDecimal(currentConfig.getSingleLimit().toString()));
+                limitConfig.setSingleLimit(new BigDecimal(req.getSingleLimit().toString()));
+                limitConfig.setDailyLimit(req.getDailyLimit());
+                limitConfig.setUpdatedBy(req.getUsername());
+                limitConfig.setUpdatedTime(new Date());
             }
 
-            if (req.getDailyLimit() != null && (req.getDailyLimit().compareTo(IbsConstant.DAILY_TXN_LIMIT_MAX) > 0
-                    || req.getDailyLimit().compareTo(IbsConstant.DAILY_TXN_LIMIT_MIN) < 0)) {
-                // 判断单日限额设定是否超出范围
-                return IbsResultResp.error(IbsErrorCode.DAILY_TXN_LIMIT_EXCEED, IbsAuthErrConstant.DAILY_TXN_LIMIT_EXCEED);
-            } else {
-                currentConfig.setDailyLimit(req.getDailyLimit());
-                configLog.setNewDailyLimit(new BigDecimal(currentConfig.getDailyLimit().toString()));
-            }
-            currentConfig.setUpdatedBy(req.getUsername());
-            currentConfig.setUpdatedTime(new Date());
-            configLog.setOperationTime(currentConfig.getUpdatedTime());
+            // 准备审计日志信息
+            IbsConfigLogEntity configLog = getIbsConfigLog(account, adminEntity, limitConfig);
+
             // 执行数据库事务更新数据
-            updateLimitAndLogAudit(currentConfig, configLog);
-            return IbsResultResp.success(currentConfig);
+            updateLimitAndLogAudit(limitConfig, configLog);
+            return IbsResultResp.success(limitConfig);
         } catch (Exception exception) {
-            log.warn("修改用户转账限额异常", exception);
-            return IbsResultResp.error(IbsErrorCode.SAVE_FAILED, IbsAuthErrConstant.SAVE_FAILED);
+            if (exception instanceof  IbsBusinessException) {
+                log.error("配置转账限额异常，username: {}", req.getUsername(), exception);
+                throw (IbsBusinessException) exception;
+            } else {
+                log.warn("配置转账限额异常，username: {}", req.getUsername(),exception);
+                throw new IbsBusinessException(IbsErrorCode.SAVE_FAILED, IbsAuthErrConstant.SAVE_FAILED);
+            }
         }
 
+    }
+
+    private static IbsTransferLimitConfigEntity getLimitConfig(IbsTransferLimitChangeReq req, IbsAccountEntity account) {
+        IbsTransferLimitConfigEntity limitConfig= new IbsTransferLimitConfigEntity();
+        limitConfig.setAccountId(account.getAccountId());
+        limitConfig.setCardNumber(req.getCardNumber());
+        limitConfig.setUserId(account.getUserId());
+        limitConfig.setDailyLimit(new BigDecimal(IbsConstant.DAILY_TXN_LIMIT_DEF.toString()));
+        limitConfig.setSingleLimit(new BigDecimal(IbsConstant.SINGLE_TXN_LIMIT_DEF.toString()));
+        limitConfig.setUpdatedBy(req.getUsername());
+        limitConfig.setUpdatedTime(new Date());
+        return limitConfig;
+    }
+
+    private static IbsConfigLogEntity getIbsConfigLog(IbsAccountEntity account, IbsAdminEntity adminEntity, IbsTransferLimitConfigEntity limitConfig) {
+        IbsConfigLogEntity configLog = new IbsConfigLogEntity();
+        configLog.setAccountId(account.getAccountId());
+        configLog.setUserId(account.getUserId());
+        configLog.setOperator(adminEntity.getAdminId().toString());
+        configLog.setCardNumber(account.getCardNumber());
+        configLog.setOldDailyLimit(new BigDecimal(limitConfig.getDailyLimit().toString()));
+        configLog.setOldSingleLimit(new BigDecimal(limitConfig.getSingleLimit().toString()));
+        configLog.setNewSingleLimit(new BigDecimal(limitConfig.getSingleLimit().toString()));
+        configLog.setNewDailyLimit(new BigDecimal(limitConfig.getDailyLimit().toString()));
+        configLog.setOperationTime(limitConfig.getUpdatedTime());
+        return configLog;
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -149,6 +210,23 @@ public class IbsTransferLimitConfigImpl implements IIbsTransferLimitConfigServic
         // 插入审计日志
         configLogMapper.insert(configLog);
     }
+
+
+   public IbsResultResp<Object> queryByPage(Page page) {
+        LambdaQueryWrapper<IbsTransferLimitConfigEntity> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.orderByDesc(IbsTransferLimitConfigEntity::getConfigId);
+        Page<IbsTransferLimitConfigEntity> recordPage = transferLimitConfigMapper.selectPage(page, queryWrapper);
+        // 转换范围给前端用于展示的dto
+        var dtoList = recordPage.getRecords().stream().map(record -> {
+            IbsTransferLimitConfigDto dto = new IbsTransferLimitConfigDto();
+            BeanUtils.copyProperties(record, dto);
+            return dto;
+        }).collect(Collectors.toList());
+        Page<IbsTransferLimitConfigDto> dtoPage = new Page<>(recordPage.getCurrent(), recordPage.getSize(), recordPage.getTotal());
+        dtoPage.setRecords(dtoList);
+        return IbsResultResp.success(dtoPage);
+    }
+
 
     public IbsResultResp<Object> queryPage(Page page, IbsTransferLimitQueryReq query) {
         if (query == null) {

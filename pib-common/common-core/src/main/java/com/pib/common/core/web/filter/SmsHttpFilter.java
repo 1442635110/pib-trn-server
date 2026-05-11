@@ -117,7 +117,7 @@ public class SmsHttpFilter extends SmsBaseFilter{
             }
         }
         responseMsg.append("=============================================================================");
-       // log.info(responseMsg.toString());
+        log.info(responseMsg.toString());
     }
 
     /**
