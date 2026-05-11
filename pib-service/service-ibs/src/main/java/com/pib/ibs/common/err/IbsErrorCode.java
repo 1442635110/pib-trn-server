@@ -31,14 +31,12 @@ public enum IbsErrorCode {
     TRANS_SINGLE_LIMIT(400, "超出单笔限额"),
     TRANS_DAILY_LIMIT(400, "超出当日限额"),
     NOT_FOUND(404, "资源不存在"),
-
 	
 	//修改账号状态
 	STATUS_ABNORMAL(400, "请输入合法状态"),
 	
 	//输入信息不完整或不合法
 	INPUT_ERROR(400, "请输入完整合法信息"),
-
 
     // 限额
     INVALID_PARAMS( 400, "无有效请求参数"),
@@ -49,7 +47,6 @@ public enum IbsErrorCode {
     ADMIN_ERROR_PASSWORD(401, "管理员密码错误"),
     INPUT_NOT_NUMBER(400, "限额输入非数字"),
     SAVE_FAILED(500, "保存失败");
-
 
     private final int code;
     private final String msg;

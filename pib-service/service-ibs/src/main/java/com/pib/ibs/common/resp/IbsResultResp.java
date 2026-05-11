@@ -3,20 +3,27 @@ package com.pib.ibs.common.resp;
 import com.pib.ibs.common.constant.IbsAuthLoginConstant;
 import com.pib.ibs.common.constant.IbsConstant;
 import com.pib.ibs.common.err.IbsErrorCode;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.text.MessageFormat;
 import java.util.Date;
 
-public class IbsResultResp<T> {
+	@Schema(description = "统一API响应结构")
+	public class IbsResultResp<T> {
 
+	@Schema(description = "响应状态码", example = "200")
 	private int code;
 
+	@Schema(description = "响应错误码", example = "CONFIG_001")
 	private String errCode;
 
+	@Schema(description = "响应消息", example = "操作成功")
 	private String msg;
 
+	@Schema(description = "时间戳", example = "2026-05-09T03:18:05.156Z")
 	private Date responseTime = new Date();
 
+	@Schema(description = "数据载体")
 	private T data;
 
 	public static <T> IbsResultResp<T> success() {

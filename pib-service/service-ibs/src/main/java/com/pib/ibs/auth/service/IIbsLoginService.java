@@ -6,6 +6,7 @@ import com.pib.ibs.user.model.dto.IbsUserChangeInfoDto;
 
 public interface IIbsLoginService {
 
+
 	IbsResultResp<String> login(IbsLoginReq ibsLoginReq);
 
 	/**
@@ -26,4 +27,5 @@ public interface IIbsLoginService {
 	 * @date 2026年4月28日 10:57:35
 	 */
 	IbsResultResp<String> updateUserStatus(IbsUserChangeInfoDto dto);
+
 }

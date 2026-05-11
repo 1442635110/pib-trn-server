@@ -50,8 +50,7 @@
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
-            <version>3.14.0</version>
-        </dependency>
+            </dependency>
         <dependency>
     		<groupId>org.mindrot</groupId>
    			<artifactId>jbcrypt</artifactId>
@@ -71,6 +70,7 @@
 			<artifactId>spring-boot-configuration-processor</artifactId>
 			<optional>true</optional>
 		</dependency>
+        <!-- 请求参数校验 -->
     </dependencies>
 
     <build>
