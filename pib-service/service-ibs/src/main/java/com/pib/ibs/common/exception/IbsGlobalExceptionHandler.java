@@ -1,6 +1,6 @@
 package com.pib.ibs.common.exception;
 
-import com.pib.ibs.auth.constant.IbsAuthErrConstant;
+import com.pib.ibs.common.constant.IbsAuthErrConstant;
 import com.pib.ibs.common.err.IbsErrorCode;
 import com.pib.ibs.common.resp.IbsResultResp;
 import jakarta.servlet.http.HttpServletRequest;
