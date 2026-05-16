@@ -46,7 +46,8 @@ public enum IbsErrorCode {
     DAILY_TXN_LIMIT_EXCEED(400, "单日限额超限"),
     ADMIN_ERROR_PASSWORD(401, "管理员密码错误"),
     INPUT_NOT_NUMBER(400, "限额输入非数字"),
-    SAVE_FAILED(500, "保存失败");
+    SAVE_FAILED(500, "保存失败"), 
+    PHONE_ALREADY_EXIST(409, "手机账号已被绑定");
 
     private final int code;
     private final String msg;

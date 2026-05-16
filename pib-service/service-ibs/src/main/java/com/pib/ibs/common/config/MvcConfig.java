@@ -14,7 +14,7 @@ import com.pib.ibs.common.interceptor.LoginInterceptor;
  * @date 2026年4月23日 17:08:05
  * @version 1.0
  */
-@Configuration(proxyBeanMethods = false) 
+@Configuration(proxyBeanMethods = false)
 public class MvcConfig implements WebMvcConfigurer {
 
 	@Autowired
@@ -25,6 +25,6 @@ public class MvcConfig implements WebMvcConfigurer {
 		registry.addInterceptor(loginInterceptor).addPathPatterns("/**") // 拦截所有接口
 				.excludePathPatterns("/auth/admin/login", "/auth/user/login", "/user/register", "/doc.html",
 						"/swagger**", "/", "/page/**", "/logo/**", "/background/**", "/css/**", "/js/**",
-						"/v3/api-docs/**", "/webjars/**", "/v2/api-docs");
+						"/v3/api-docs/**", "/webjars/**", "/v2/api-docs", "/swagger-ui/**");
 	}
 }

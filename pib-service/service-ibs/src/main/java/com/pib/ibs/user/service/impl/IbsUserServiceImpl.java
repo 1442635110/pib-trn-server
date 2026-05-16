@@ -1,27 +1,24 @@
 package com.pib.ibs.user.service.impl;
 
-import java.util.List;
 import java.util.Date;
+import java.util.List;
 import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.StringUtils;
+import org.mindrot.jbcrypt.BCrypt;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.apache.commons.lang3.StringUtils;
-import org.mindrot.jbcrypt.BCrypt;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.pib.ibs.user.service.IIbsAccountService;
-import com.pib.ibs.user.service.IIbsUserService;
 import com.pib.common.core.util.SmsDesensitizedUtil;
-import com.pib.ibs.auth.service.impl.IbsAdminLoginServiceImpl;
 import com.pib.ibs.common.constant.IbsAuthErrConstant;
 import com.pib.ibs.common.constant.IbsConstant;
 import com.pib.ibs.common.err.IbsErrorCode;
@@ -37,6 +34,8 @@ import com.pib.ibs.user.model.req.IbsUserinfoReq;
 import com.pib.ibs.user.model.vo.IbsAccountVo;
 import com.pib.ibs.user.model.vo.IbsUserAccountVo;
 import com.pib.ibs.user.model.vo.IbsUserinfoVo;
+import com.pib.ibs.user.service.IIbsAccountService;
+import com.pib.ibs.user.service.IIbsUserService;
 
 /**
  * @ClassName: IbsUserServiceImpl
@@ -196,6 +195,52 @@ public class IbsUserServiceImpl extends ServiceImpl<IbsUserEntityMapper, IbsUser
 		Page<IbsUserinfoVo> dtoPage = new Page<>(recordPage.getCurrent(), recordPage.getSize(), recordPage.getTotal());
 		dtoPage.setRecords(voList);
 		return IbsResultResp.success(dtoPage);
+	}
+
+	@Override
+	@Transactional(rollbackFor = Exception.class)
+	public IbsResultResp<IbsUserinfoVo> updateUserInfo(Long userId, IbsUserinfoReq req) {
+		// 1. 校验用户是否存在
+		IbsUserEntity user = ibsUserEntityMapper.selectById(userId);
+		if (user == null) {
+			return IbsResultResp.error(IbsErrorCode.USER_ID_NOT_EXIST, IbsAuthErrConstant.USER_ACCOUNT_NOT_EXIST);
+		}
+
+		// 2. 校验手机号是否已被其他用户占用
+		if (StringUtils.isNotBlank(req.getPhone())) {
+			LambdaQueryWrapper<IbsUserEntity> phoneWrapper = Wrappers.lambdaQuery();
+			phoneWrapper.eq(IbsUserEntity::getPhone, req.getPhone()).ne(IbsUserEntity::getUserId, userId);
+			Long count = ibsUserEntityMapper.selectCount(phoneWrapper);
+			if (count > 0) {
+				return IbsResultResp.error(IbsErrorCode.PHONE_ALREADY_EXIST,
+						IbsAuthErrConstant.USER_PHONE_ALREADY_EXIST);
+			}
+		}
+
+		// 3. 更新用户信息
+		if (StringUtils.isNotBlank(req.getRealName())) {
+			user.setRealName(req.getRealName());
+		}
+
+		if (StringUtils.isNotBlank(req.getPhone())) {
+			user.setPhone(req.getPhone());
+		}
+
+		user.setUpdatedTime(new Date());
+
+		// 4. 执行更新
+		int updateCount = ibsUserEntityMapper.updateById(user);
+		if (updateCount <= 0) {
+			log.error("用户信息更新失败，userId:{}", userId);
+			return IbsResultResp.error(IbsErrorCode.SAVE_FAILED, IbsAuthErrConstant.SYS_ERROR);
+		}
+
+		// 5. 脱敏并返回
+		user.setRealName(SmsDesensitizedUtil.name(user.getRealName()));
+		user.setPhone(SmsDesensitizedUtil.phone(user.getPhone()));
+		IbsUserinfoVo vo = new IbsUserinfoVo();
+		BeanUtils.copyProperties(user, vo);
+		return IbsResultResp.success(vo);
 	}
 
 }

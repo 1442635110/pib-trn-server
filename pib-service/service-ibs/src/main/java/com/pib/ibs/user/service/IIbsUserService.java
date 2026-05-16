@@ -3,14 +3,13 @@ package com.pib.ibs.user.service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.pib.ibs.common.resp.IbsResultResp;
-import com.pib.ibs.user.entity.IbsTransferLimitConfigEntity;
 import com.pib.ibs.user.entity.IbsUserEntity;
-import com.pib.ibs.user.model.dto.IbsTransferLimitConfigDto;
-import com.pib.ibs.user.model.req.IbsTransferLimitQueryReq;
 import com.pib.ibs.user.model.req.IbsUserRegisterReq;
 import com.pib.ibs.user.model.req.IbsUserinfoReq;
 import com.pib.ibs.user.model.vo.IbsUserAccountVo;
 import com.pib.ibs.user.model.vo.IbsUserinfoVo;
+
+import jakarta.validation.Valid;
 
 /**
  * @ClassName: IIbsUserService
@@ -61,5 +60,7 @@ public interface IIbsUserService extends IService<IbsUserEntity> {
 	 * @date 2026年5月9日 12:20:17
 	 */
 	IbsResultResp<IbsUserinfoVo> selectByUsername(String username);
+
+	IbsResultResp<IbsUserinfoVo> updateUserInfo(Long userId, @Valid IbsUserinfoReq req);
 
 }
