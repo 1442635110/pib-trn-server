@@ -1,5 +1,7 @@
 package com.pib.ibs.user.controller;
 
+import java.util.List;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -77,17 +80,33 @@ public class IbsUserController {
 		return userService.queryPage(query);
 	}
 
-	/**
-	 * @Description: 修改个人信息接口（RESTful PUT）
-	 * @param userId 用户ID
-	 * @param req    修改请求DTO
-	 * @return 修改后的用户信息
-	 */
 	@PutMapping("/{userId}")
 	@Operation(summary = "修改个人信息", description = "修改用户真实姓名、手机号、等基础信息")
 	public IbsResultResp<IbsUserinfoVo> updateUserInfo(@PathVariable("userId") Long userId,
 			@Valid @RequestBody IbsUserinfoReq req) {
 		return userService.updateUserInfo(userId, req);
+	}
+
+	@GetMapping("/userwrapper")
+	public IbsResultResp<List<IbsUserinfoVo>> getUserWrapper(@RequestParam(value = "username") String username) {
+		return userService.getUserWrapper(username);
+	}
+
+	@GetMapping("/userlambdawrapper")
+	public IbsResultResp<List<IbsUserinfoVo>> getUserLambdaWrapper(@RequestParam(value = "username") String username) {
+		return userService.getUserLambdaWrapper(username);
+	}
+
+	@GetMapping("/phonestartpage")
+	public IbsResultResp<Page<IbsUserinfoVo>> pagePhoneStart(@RequestParam(value = "pageNum") Integer pageNum,
+			@RequestParam(value = "pageSize") Integer pageSize,
+			@RequestParam(value = "phoneStart") Integer phoneStart) {
+		return userService.pagePhoneStart(pageNum, pageSize, phoneStart);
+	}
+
+	@GetMapping("/useraccount")
+	public IbsResultResp<List<IbsUserinfoVo>> getUserWithAccount(@RequestParam(value = "username") String username) {
+		return userService.getUserWithAccount(username);
 	}
 
 }

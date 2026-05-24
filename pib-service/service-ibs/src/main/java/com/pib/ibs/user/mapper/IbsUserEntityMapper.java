@@ -1,9 +1,9 @@
 package com.pib.ibs.user.mapper;
 
+import org.apache.ibatis.annotations.Mapper;
+
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.pib.ibs.user.entity.IbsUserEntity;
-
-import org.apache.ibatis.annotations.Mapper;
 
 /**
  * <p>

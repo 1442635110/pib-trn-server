@@ -1,5 +1,7 @@
 package com.pib.ibs.user.service;
 
+import java.util.List;
+
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.pib.ibs.common.resp.IbsResultResp;
@@ -62,5 +64,49 @@ public interface IIbsUserService extends IService<IbsUserEntity> {
 	IbsResultResp<IbsUserinfoVo> selectByUsername(String username);
 
 	IbsResultResp<IbsUserinfoVo> updateUserInfo(Long userId, @Valid IbsUserinfoReq req);
+
+	/**
+	 * @MethodName: getUserWrapper
+	 * @Description: 通过用户名模糊查询用户信息
+	 * @param username
+	 * @return
+	 * @return List<IbsUserinfoVo> 返回用户信息
+	 * @author user
+	 * @date 2026年5月24日 12:20:17
+	 */
+	IbsResultResp<List<IbsUserinfoVo>> getUserWrapper(String username);
+
+	/**
+	 * @MethodName: getUserLambdaWrapper
+	 * @Description: 通过用户名模糊查询用户信息
+	 * @param username
+	 * @return
+	 * @return List<IbsUserinfoVo> 返回用户信息
+	 * @author user
+	 * @date 2026年5月24日 12:20:17
+	 */
+	IbsResultResp<List<IbsUserinfoVo>> getUserLambdaWrapper(String username);
+
+	/**
+	 * @MethodName: pagePhoneStart18
+	 * @Description: 手机号开头分页
+	 * @param username
+	 * @return
+	 * @return Page<IbsUserinfoVo> 返回用户信息
+	 * @author user
+	 * @date 2026年5月24日 12:20:17
+	 */
+	IbsResultResp<Page<IbsUserinfoVo>> pagePhoneStart(Integer pageNum, Integer pageSize, Integer phoneStart);
+
+	/**
+	 * @MethodName: getUserWithAccount
+	 * @Description: 通过用户名模糊查询用户信息并返回账号
+	 * @param username
+	 * @return
+	 * @return Page<IbsUserinfoVo> 返回用户信息
+	 * @author user
+	 * @date 2026年5月24日 12:20:17
+	 */
+	IbsResultResp<List<IbsUserinfoVo>> getUserWithAccount(String username);
 
 }

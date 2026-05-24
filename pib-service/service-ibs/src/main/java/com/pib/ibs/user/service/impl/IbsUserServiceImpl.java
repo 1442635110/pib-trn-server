@@ -2,6 +2,7 @@ package com.pib.ibs.user.service.impl;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
@@ -15,6 +16,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -241,6 +243,94 @@ public class IbsUserServiceImpl extends ServiceImpl<IbsUserEntityMapper, IbsUser
 		IbsUserinfoVo vo = new IbsUserinfoVo();
 		BeanUtils.copyProperties(user, vo);
 		return IbsResultResp.success(vo);
+	}
+
+	@Override
+	public IbsResultResp<List<IbsUserinfoVo>> getUserWrapper(String username) {
+		QueryWrapper<IbsUserEntity> wrapper = new QueryWrapper<>();
+		wrapper.like(StringUtils.isNotBlank(username), "realName", username);
+		List<IbsUserEntity> userList = ibsUserEntityMapper.selectList(wrapper);
+
+		List<IbsUserinfoVo> voList = userList.stream().map(user -> {
+			user.setRealName(SmsDesensitizedUtil.name(user.getRealName()));
+			user.setPhone(SmsDesensitizedUtil.phone(user.getPhone()));
+			IbsUserinfoVo vo = new IbsUserinfoVo();
+			BeanUtils.copyProperties(user, vo);
+			return vo;
+		}).collect(Collectors.toList());
+		return IbsResultResp.success(voList);
+	}
+
+	@Override
+	public IbsResultResp<List<IbsUserinfoVo>> getUserLambdaWrapper(String username) {
+		LambdaQueryWrapper<IbsUserEntity> wrapper = Wrappers.lambdaQuery();
+		wrapper.like(StringUtils.isNotBlank(username), IbsUserEntity::getRealName, username);
+		List<IbsUserEntity> userList = ibsUserEntityMapper.selectList(wrapper);
+
+		List<IbsUserinfoVo> voList = userList.stream().map(user -> {
+			user.setRealName(SmsDesensitizedUtil.name(user.getRealName()));
+			user.setPhone(SmsDesensitizedUtil.phone(user.getPhone()));
+			IbsUserinfoVo vo = new IbsUserinfoVo();
+			BeanUtils.copyProperties(user, vo);
+			return vo;
+		}).collect(Collectors.toList());
+		return IbsResultResp.success(voList);
+	}
+
+	@Override
+	public IbsResultResp<Page<IbsUserinfoVo>> pagePhoneStart(Integer pageNum, Integer pageSize, Integer phoneStart) {
+		Page<IbsUserEntity> page = new Page<>(pageNum, pageSize);
+		LambdaQueryWrapper<IbsUserEntity> wrapper = Wrappers.lambdaQuery();
+		wrapper.likeRight(IbsUserEntity::getPhone, phoneStart);
+		Page<IbsUserEntity> entityPage = ibsUserEntityMapper.selectPage(page, wrapper);
+
+		List<IbsUserinfoVo> voList = entityPage.getRecords().stream().map(user -> {
+			user.setRealName(SmsDesensitizedUtil.name(user.getRealName()));
+			user.setPhone(SmsDesensitizedUtil.phone(user.getPhone()));
+			IbsUserinfoVo vo = new IbsUserinfoVo();
+			BeanUtils.copyProperties(user, vo);
+			return vo;
+		}).collect(Collectors.toList());
+
+		Page<IbsUserinfoVo> voPage = new Page<>(entityPage.getCurrent(), entityPage.getSize(), entityPage.getTotal());
+		voPage.setRecords(voList);
+		return IbsResultResp.success(voPage);
+	}
+
+	@Override
+	public IbsResultResp<List<IbsUserinfoVo>> getUserWithAccount(String username) {
+		LambdaQueryWrapper<IbsUserEntity> userWrap = Wrappers.lambdaQuery();
+		userWrap.like(IbsUserEntity::getRealName, username);
+		List<IbsUserEntity> userList = ibsUserEntityMapper.selectList(userWrap);
+		if (userList.isEmpty()) {
+			return IbsResultResp.success(List.of());
+		}
+
+		List<Long> userIdList = userList.stream().map(IbsUserEntity::getUserId).collect(Collectors.toList());
+
+		LambdaQueryWrapper<IbsAccountEntity> accWrap = Wrappers.lambdaQuery();
+		accWrap.in(IbsAccountEntity::getUserId, userIdList);
+		List<IbsAccountEntity> accList = ibsAccountEntityMapper.selectList(accWrap);
+
+		Map<Long, List<IbsAccountEntity>> accMap = accList.stream()
+				.collect(Collectors.groupingBy(IbsAccountEntity::getUserId));
+
+		List<IbsUserinfoVo> result = userList.stream().map(user -> {
+			user.setRealName(SmsDesensitizedUtil.name(user.getRealName()));
+			user.setPhone(SmsDesensitizedUtil.phone(user.getPhone()));
+			IbsUserinfoVo vo = new IbsUserinfoVo();
+			BeanUtils.copyProperties(user, vo);
+
+			List<IbsAccountDto> dtoList = accMap.getOrDefault(user.getUserId(), List.of()).stream().map(acc -> {
+				acc.setCardNumber(SmsDesensitizedUtil.cardNo(acc.getCardNumber()));
+				IbsAccountDto dto = new IbsAccountDto();
+				BeanUtils.copyProperties(acc, dto);
+				return dto;
+			}).collect(Collectors.toList());
+			vo.setAccountList(dtoList);
+			return vo;
+		}).collect(Collectors.toList());
+		return IbsResultResp.success(result);
 	}
 
 }
