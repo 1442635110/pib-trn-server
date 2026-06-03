@@ -23,6 +23,7 @@ import com.pib.ibs.user.model.req.IbsUserinfoReq;
 import com.pib.ibs.user.model.vo.IbsUserAccountVo;
 import com.pib.ibs.user.model.vo.IbsUserinfoVo;
 import com.pib.ibs.user.service.IIbsUserService;
+import com.pib.ibs.user.service.impl.UserQueryProducer;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -43,6 +44,9 @@ public class IbsUserController {
 
 	@Autowired
 	IIbsUserService userService;
+
+	@Autowired
+	private UserQueryProducer producer;
 
 	@PostMapping("/register")
 	public IbsResultResp<IbsUserAccountVo> register(@Valid @RequestBody IbsUserRegisterReq user) {
@@ -107,6 +111,16 @@ public class IbsUserController {
 	@GetMapping("/useraccount")
 	public IbsResultResp<List<IbsUserinfoVo>> getUserWithAccount(@RequestParam(value = "username") String username) {
 		return userService.getUserWithAccount(username);
+	}
+
+	@GetMapping("/query/{userId}")
+	public IbsResultResp<IbsUserinfoVo> queryUser(@PathVariable("userId") Long userId) {
+		try {
+			IbsUserinfoVo vo = producer.queryUserSync(userId, 5);
+			return IbsResultResp.success(vo);
+		} catch (Exception e) {
+			return IbsResultResp.error(IbsErrorCode.SERVER_ERROR, e.getMessage());
+		}
 	}
 
 }
